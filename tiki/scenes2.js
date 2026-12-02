@@ -461,7 +461,7 @@ function filmStrip(g, x, y, L, u) {
   g.fillStyle = '#f4efe6'; for (let i = 0; i < 26; i++) { const sx = -total / 2 + 18 + i * (total - 36) / 25; rr(g, sx - 12, -hh / 2 + 18, 24, 22, 4); g.fill(); rr(g, sx - 12, hh / 2 - 40, 24, 22, 4); g.fill(); }
   const pics = [
     (a, b, c, d) => { g.save(); g.beginPath(); g.rect(a, b, c, d); g.clip(); const s = c / 1100; g.translate(a + c / 2 - 960 * s, b + d / 2 - 830 * s); g.scale(s, s); tiers(g, L, {}); g.restore(); },
-    (a, b, c, d) => drawImageCover(g, IMG.stephen, a, b, c, d),
+    (a, b, c, d) => drawImageCover(g, IMG.stephen, a, b, c, d, 0.03), // headshot: keep his whole head in the wide frame
     (a, b, c, d) => { g.save(); g.beginPath(); g.rect(a, b, c, d); g.clip(); g.drawImage(TEXS.mag, 0, 0, 720, 432, a, b, c, d); g.restore(); },
   ];
   for (let i = 0; i < 3; i++) {

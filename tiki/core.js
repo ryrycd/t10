@@ -467,10 +467,10 @@ function bigNum(g, text, x, y, size, col = PAL.cream, align = 'center', p = 1, s
   if (stroke) { g.lineWidth = size * 0.06; g.strokeStyle = stroke; g.lineJoin = 'round'; g.strokeText(text, 0, 0); }
   g.fillStyle = col; g.fillText(text, 0, 0); g.restore();
 }
-function drawImageCover(g, img, x, y, w, h) {
+function drawImageCover(g, img, x, y, w, h, fy = 0.5) { // fy: where to cut a tall photo (0 = keep the top, 0.5 = centre)
   if (!img || !img.naturalWidth) { g.fillStyle = '#555'; g.fillRect(x, y, w, h); return; }
   const ir = img.naturalWidth / img.naturalHeight, r = w / h; let sw, sh, sx, sy;
-  if (ir > r) { sh = img.naturalHeight; sw = sh * r; sx = (img.naturalWidth - sw) / 2; sy = 0; } else { sw = img.naturalWidth; sh = sw / r; sx = 0; sy = (img.naturalHeight - sh) / 2; }
+  if (ir > r) { sh = img.naturalHeight; sw = sh * r; sx = (img.naturalWidth - sw) / 2; sy = 0; } else { sw = img.naturalWidth; sh = sw / r; sx = 0; sy = (img.naturalHeight - sh) * fy; }
   g.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 function postcard(g, x, y, w, h, rot, drawFace, opts = {}) {
