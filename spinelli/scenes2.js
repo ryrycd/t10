@@ -35,7 +35,7 @@ BEATS[18] = { dur: 1.9, draw(g, p, L) {
   numPop(g, '0', 1370, 560, 330, seg(p, 0.45, 1), { side: '#5a2e4a', depth: 18 });
 } };
 // 19 · "So Saturday we'll be on the dock selling gift cards," the boat comes in full; cards go from us to the guests
-BEATS[19] = { dur: 3.2, draw(g, p, L, t) {
+BEATS[19] = { dur: 2.8, draw(g, p, L, t) {
   bay(g, L, { shore: 1, guests: 0.8, popT: seg(p, 0, 0.5) * 1.7, cheer: p >= 1 && (t % 6) < 3 });
   dockTeam(g, L, 1, { instant: true });
   const out = eio(seg(p, 0, 0.35));
@@ -94,7 +94,7 @@ function hotelRow(g, L, o = {}) {
     qrFlyer(g, lerp(960, tx, e), lerp(1250, ty, e) - Math.sin(e * Math.PI) * 260, lerp(0.7, 0.78, e), lerp(2.4, i % 2 ? 0.05 : -0.05, e));
   });
 }
-BEATS[20] = { dur: 3.2, draw(g, p, L) {
+BEATS[20] = { dur: 2.8, draw(g, p, L) {
   const k = eio(seg(p, 0, 0.42));
   if (k < 1) { g.save(); g.translate(-W * k, 0); endOf(19)(g, L); g.restore(); }
   g.save(); g.translate(W * (1 - k), 0); hotelRow(g, L, { fly: seg(p, 0.38, 1) * 1.15 }); g.restore();
@@ -445,11 +445,11 @@ BEATS[35] = { dur: 1.8, draw(g, p, L) {
 } };
 // 36 · "so about $6,600 in all." the two come together
 BEATS[36] = { dur: 1.8, draw(g, p, L) {
-  askSky(g, L); const m = eio(seg(p, 0, 0.6)), sz = lerp(150, 60, m);
+  askSky(g, L); const m = eio(seg(p, 0, 0.6)), sz = lerp(150, 64, m);
   planeSide(g, lerp(560, 640, m), lerp(430, 300, m), lerp(0.95, 0.62, m), -1);
   cottage(g, lerp(1360, 1290, m), lerp(400, 300, m), lerp(0.95, 0.6, m));
   if (m > 0) { g.save(); g.globalAlpha = m; g.fillStyle = '#fff3dc'; g.font = '900 96px Archivo'; g.textAlign = 'center'; g.fillText('+', 965, 335); g.restore(); }
-  if (m < 1) { numPop(g, '$5,928', lerp(560, 960, m), lerp(800, 760, m), sz, 1, NUMO); numPop(g, '$680', lerp(1360, 960, m), lerp(800, 760, m), sz, 1, NUMO); }
+  numPop(g, '$5,928', lerp(560, 640, m), lerp(800, 458, m), sz, 1, NUMO); numPop(g, '$680', lerp(1360, 1290, m), lerp(800, 458, m), sz, 1, NUMO);
   numPop(g, '$6,600', 960, 800, 270, seg(p, 0.5, 1), { side: '#7a3a46', depth: 18 });
 } };
 // 37 · "Babson gets a story about its students, its alumni and its reputation, on film," a strip of film: us, Stephen, the magazine
@@ -473,7 +473,7 @@ function filmStrip(g, x, y, L, u) {
 }
 BEATS[37] = { dur: 4.6, draw(g, p, L) {
   askSky(g, L);
-  const out = eio(seg(p, 0, 0.3)); if (out < 1) { g.save(); g.translate(0, -out * 1100); planeSide(g, 640, 300, 0.62, -1); cottage(g, 1290, 300, 0.6); g.fillStyle = '#fff3dc'; g.font = '900 96px Archivo'; g.textAlign = 'center'; g.fillText('+', 965, 335); numPop(g, '$6,600', 960, 800, 270, 1, { side: '#7a3a46', depth: 18 }); g.restore(); }
+  const out = eio(seg(p, 0, 0.3)); if (out < 1) { g.save(); g.translate(0, -out * 1100); planeSide(g, 640, 300, 0.62, -1); cottage(g, 1290, 300, 0.6); g.fillStyle = '#fff3dc'; g.font = '900 96px Archivo'; g.textAlign = 'center'; g.fillText('+', 965, 335); numPop(g, '$5,928', 640, 458, 64, 1, NUMO); numPop(g, '$680', 1290, 458, 64, 1, NUMO); numPop(g, '$6,600', 960, 800, 270, 1, { side: '#7a3a46', depth: 18 }); g.restore(); }
   const slide = expo(seg(p, 0.12, 0.5));
   filmStrip(g, lerp(2900, 960, slide), 540, L, [seg(p, 0.42, 0.56), seg(p, 0.6, 0.74), seg(p, 0.78, 0.92)]);
 } };
@@ -497,7 +497,7 @@ function drawCardBack(st, line, mark) { // st: [k1,k2,k3]
   if (mark > 0) { x.save(); x.globalAlpha = clamp(mark * 3); postmark(x, 1430, 220, 92, 'SARASOTA FL', 'SAT', -0.22, 'rgba(23,58,63,0.8)'); x.restore(); }
 }
 function cardBack(g, st, line, mark, ang, y = CARD.y, rot = -0.012) { drawCardBack(st, line, mark); card3D(g, CF, CB, CARD.x, y, CARD.w, CARD.h, ang, rot, { strips: 60, f: 3200 }); }
-BEATS[38] = { dur: 2.4, draw(g, p, L) { // "You're a Babson alum who built Jiffy Lube."
+BEATS[38] = { dur: 2.0, draw(g, p, L) { // "You're a Babson alum who built Jiffy Lube."
   askSky(g, L);
   const out = eio(seg(p, 0, 0.35)); if (out < 1) { g.save(); g.translate(-W * 1.3 * out, 0); filmStrip(g, 960, 540, L, [1, 1, 1]); g.restore(); }
   const d = expo(seg(p, 0.15, 0.6));

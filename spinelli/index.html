@@ -54,7 +54,7 @@ function loadVideo() {
     fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { VIDEO.src = URL.createObjectURL(b); videoState = 'ready (in memory)'; })
       .catch(() => { VIDEO.src = src; videoState = 'streaming'; });
   } else { VIDEO.src = src; videoState = 'ready (file)'; }
-  VIDEO.addEventListener('ended', () => { videoState = 'ended'; send({ from: 'deck', t: 'video', s: 'ended' }); });
+  VIDEO.addEventListener('ended', () => { videoState = 'ended'; drawHud(); send({ from: 'deck', t: 'video', s: 'ended' }); });
 }
 loadVideo();
 
@@ -65,7 +65,7 @@ function videoFor(prev) {
   if (BEATS[n].video) {
     if (prev !== n) { try { VIDEO.currentTime = 0; } catch (e) {} }
     const delay = rate > 0 ? 700 : 0;
-    setTimeout(() => { if (BEATS[n].video) { VIDEO.muted = false; VIDEO.play().then(() => { videoState = 'playing'; send({ from: 'deck', t: 'video', s: 'playing', dur: VIDEO.duration || 33 }); }).catch(() => { VIDEO.muted = true; VIDEO.play().catch(() => {}); videoState = 'playing MUTED (click the screen once to allow sound)'; }); } }, delay);
+    setTimeout(() => { if (BEATS[n].video) { VIDEO.muted = false; VIDEO.play().then(() => { videoState = 'playing'; drawHud(); send({ from: 'deck', t: 'video', s: 'playing', dur: VIDEO.duration || 33 }); }).catch(() => { VIDEO.muted = true; VIDEO.play().catch(() => {}); videoState = 'playing MUTED (click the screen once to allow sound)'; }); } }, delay);
   } else if (!VIDEO.paused) VIDEO.pause();
 }
 function startBeat(k, now) {

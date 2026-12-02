@@ -302,7 +302,7 @@ function worldDots(g, view, p, col = PAL.gold) {
 // 0 · standby: Olin Hall on a clear December afternoon, the Babson World Globe turning, TEAM 10
 BEATS[0] = { dur: 0.01, draw(g, p, L) { campusAt(g, L, CAM0, { lit120: 0.6 + 0.4 * Math.sin(L * 1.2) ** 2 }); standbyTitle(g, 0); } };
 // 1 · "We're Team 10." through the Olin 120 window to the seven of us in the front row
-BEATS[1] = { dur: 2.6, draw(g, p, L, t) {
+BEATS[1] = { dur: 2.0, draw(g, p, L, t) {
   portal(g, eio(p), CAM0, OLIN120, () => campus(g, L, { lit120: 1 }), () => tiers(g, L, { waveT: t - 2.0 }));
   standbyTitle(g, clamp(p * 2.2));
 } };
@@ -313,10 +313,10 @@ BEATS[2] = { dur: 2.2, draw(g, p, L, t) {
   g.save(); g.translate(W * (1 - k), 0); frontWall(g, L, { screen: seg(p, 0.5, 1, eo) }); g.restore();
 } };
 // 3 · "a story for all of Babson," back out through the window to the whole campus
-BEATS[3] = { dur: 2.6, draw(g, p, L) { portal(g, 1 - eio(p), CAMW, OLIN120, () => campus(g, L, { lit120: 1 }), () => frontWall(g, L, { screen: 1 })); } };
+BEATS[3] = { dur: 2.2, draw(g, p, L) { portal(g, 1 - eio(p), CAMW, OLIN120, () => campus(g, L, { lit120: 1 }), () => frontWall(g, L, { screen: 1 })); } };
 // 4 · "and for the world." the Babson World Globe lifts off its plinth and becomes the Earth
 function sculptureView(cam, L) { return mkView({ cx: W / 2 + (GLOBE.x - cam.x) * cam.z, cy: H / 2 + (GLOBE.y - cam.y) * cam.z, R: GLOBE.r * cam.z, lon0: -40 + L * 4, lat0: 18 }); }
-BEATS[4] = { dur: 3.0, draw(g, p, L) {
+BEATS[4] = { dur: 2.2, draw(g, p, L) {
   const a = seg(p, 0, 0.55), b = seg(p, 0.42, 1);
   const camEnd = { x: GLOBE.x, y: GLOBE.y, z: V_EARTH.R / GLOBE.r };
   const cam = camLerp(CAMW, camEnd, a);
@@ -417,7 +417,7 @@ function bayCard(g, L, o, k = 1) { // the bay as a postcard pinned on the map (s
   g.save(); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(R.x - 12 + 10, R.y - 12 + 14, R.w + 24, R.h + 24); g.fillStyle = '#fffaf0'; g.fillRect(R.x - 12, R.y - 12, R.w + 24, R.h + 24);
   g.beginPath(); g.rect(R.x, R.y, R.w, R.h); g.clip(); g.translate(R.x, R.y); g.scale(R.w / W, R.h / H); bay(g, L, o); g.restore();
 }
-BEATS[10] = { dur: 2.8, draw(g, p, L) {
+BEATS[10] = { dur: 2.0, draw(g, p, L) {
   const k = eio(seg(p, 0, 0.62));
   // pull back: the full-screen bay shrinks into its postcard on the map
   const outer = () => { g.save(); mapScene(g, L, { line: 0 }); g.restore(); };
