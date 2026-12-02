@@ -44,7 +44,7 @@ const fontsReady = Promise.all([
   new FontFace('Fraunces', b64buf(FONTDATA.fraunces), { weight: '100 900' }).load(),
 ]).then(fs => fs.forEach(f => document.fonts.add(f))).catch(e => console.warn('fonts', e));
 const IMG = {};
-const imgsReady = Promise.all(Object.entries({ stephen: 'media/stephen_face.jpg', team: 'media/team_cover.jpg', dinner: 'media/team_dinner.jpg' })
+const imgsReady = Promise.all(Object.entries({ stephen: 'media/stephen_face.jpg', team: 'media/team_cover.jpg?v=tiki', dinner: 'media/team_dinner.jpg' })
   .map(([k, src]) => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; IMG[k] = im; })));
 // Stephen's video: pull the whole file into memory when served over http (no buffering mid-pitch); plain src offline.
 function loadVideo() {
