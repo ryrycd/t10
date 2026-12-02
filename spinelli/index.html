@@ -65,7 +65,7 @@ function videoFor(prev) {
   if (BEATS[n].video) {
     if (prev !== n) { try { VIDEO.currentTime = 0; } catch (e) {} }
     const delay = rate > 0 ? 700 : 0;
-    setTimeout(() => { if (BEATS[n].video) { VIDEO.muted = false; VIDEO.play().then(() => { videoState = 'playing'; drawHud(); send({ from: 'deck', t: 'video', s: 'playing', dur: VIDEO.duration || 33 }); }).catch(() => { VIDEO.muted = true; VIDEO.play().catch(() => {}); videoState = 'playing MUTED (click the screen once to allow sound)'; }); } }, delay);
+    setTimeout(() => { if (BEATS[n].video) { VIDEO.muted = false; VIDEO.play().then(() => { videoState = 'playing'; drawHud(); send({ from: 'deck', t: 'video', s: 'playing', dur: VIDEO.duration || 33 }); }).catch(() => { VIDEO.muted = true; VIDEO.play().catch(() => {}); videoState = 'playing MUTED (click the screen once to allow sound)'; soundPrompt(); drawHud(); }); } }, delay);
   } else if (!VIDEO.paused) VIDEO.pause();
 }
 function startBeat(k, now) {
@@ -88,6 +88,8 @@ function goTo(k, animate) {
 }
 const next = () => goTo(n + queued + 1, true), back = () => goTo(n + queued - 1, false);
 function hideStart() { document.getElementById('start').style.display = 'none'; }
+// No click on the PC yet, so the browser won't allow sound: show a small prompt; one click there turns Stephen's sound on (never advances).
+function soundPrompt() { const s = document.getElementById('start'); s.firstElementChild.textContent = 'Click once for Stephen’s sound'; s.style.display = 'flex'; }
 
 // ---------- relay (phone remote) via ntfy.sh ----------
 const room = qs.get('room') || window.ROOM;
@@ -127,7 +129,7 @@ function startOnce() {
   // unlock sound for later: a muted play/pause inside the click
   VIDEO.muted = true; VIDEO.play().then(() => { if (!BEATS[n].video) { VIDEO.pause(); VIDEO.currentTime = 0; } VIDEO.muted = false; }).catch(() => { VIDEO.muted = false; });
 }
-document.getElementById('start').addEventListener('click', () => { startOnce(); toggleFull(); });
+document.getElementById('start').addEventListener('click', () => { startOnce(); if (BEATS[n].video) { VIDEO.muted = false; if (VIDEO.paused) VIDEO.play().catch(() => {}); videoState = 'playing'; drawHud(); } hideStart(); if (!document.fullscreenElement) toggleFull(); });
 cv.addEventListener('click', () => { if (!started) { startOnce(); return; } const now = performance.now(); if (now - lastKey < 350) return; lastKey = now; next(); });
 let idle = 0; addEventListener('mousemove', () => { document.body.classList.remove('hidecursor'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('hidecursor'), 1800); });
 
