@@ -111,14 +111,59 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
 #next.warn .sm{opacity:1}
 #next[disabled]{background:var(--card2);color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
 #next[disabled] .big{font-size:24px}
+/* who-am-I picker + per-speaker view */
+#pick{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#pick[hidden]{display:none}
+.pk{width:100%;max-width:420px}
+.pkh{font-size:28px;font-weight:800;text-align:center;margin-bottom:6px}
+.pks{font-size:15px;color:var(--mute);text-align:center;margin-bottom:18px}
+.pk button{display:block;width:100%;text-align:left;margin-top:10px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pk button b{display:block;font-size:22px;font-weight:800}
+.pk button span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.pk button.ctl{background:var(--goldt);border-color:var(--goldl)}
+.pk button.ctl b{color:var(--gold)}
+.whob{font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+#mine{display:none}
+body.spk #mine{display:block}
+body.spk #card,body.spk #nextp,body.spk #all{display:none!important}
+.st{border-radius:18px;padding:16px 16px 18px}
+.st.wait{background:var(--card);border:1px solid var(--line)}
+.st.ready{background:var(--ambert);box-shadow:inset 0 0 0 2px var(--amber)}
+.st.on{background:var(--glt);box-shadow:inset 0 0 0 2px var(--gl)}
+.st.done{background:var(--card);border:1px solid var(--line);text-align:center}
+.st.hush{background:var(--card2);box-shadow:inset 0 0 0 2px var(--gold);text-align:center}
+.stt{font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.st.ready .stt{color:var(--amber)}
+.st.on .stt{color:var(--gl)}
+.st.hush .stt{color:var(--gold)}
+.sts{font-size:15px;color:var(--mute);margin-top:6px;line-height:1.4}
+.lf{margin-top:14px}
+.lfl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.st.ready .lfl{color:var(--amber)}
+.lfw{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.lft{font-size:24px;font-weight:700;line-height:1.3;margin-top:2px}
+.lft.dir{font-style:italic;font-weight:600}
+.st.wait .lft{font-size:19px}
+.tp{margin-top:14px}
+.tph{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 6px 2px}
+.tpl{padding:10px 12px;border-radius:12px;font-size:21px;line-height:1.38;color:var(--ink);margin-top:6px}
+.tpl.past{color:var(--dim);font-size:17px}
+.tpl.now{background:rgba(63,191,127,.16);box-shadow:inset 4px 0 0 var(--gl);font-weight:600}
+.tpl.first{background:var(--card2)}
+.tpnote{margin-top:10px;font-size:15px;color:var(--mute);font-style:italic}
+.tpend{margin-top:12px;font-size:14px;color:var(--dim)}
+.tpend b{color:var(--mute)}
+body.ctlr .card .meta .who.me,.nwho.me{color:var(--gold)}
 </style>
 </head>
 <body>
 <main>
   <header class="top">
     <div class="brand"><b>Team 10</b> · Tiki remote</div>
+    <button class="whob" id="whob" type="button">Who?</button>
     <div class="pills" id="pills"></div>
   </header>
+  <section id="mine"></section>
 
   <section class="card" id="card"></section>
   <section class="nextp" id="nextp" hidden></section>
@@ -129,9 +174,18 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
     <div id="list"></div>
   </details>
 
-  <label class="toggle"><input type="checkbox" id="follow"> <span>Follow only (this phone won’t control the screen)<span id="fnote"></span></span></label>
-  <p class="help">One phone is the clicker; every other phone ticks Follow only. This page moves only when the screen confirms a beat, so it always shows what is really on the projector. If this phone can’t reach the screen, advance on the classroom PC instead. If your screen dims, set Auto-Lock to Never.<br><span id="ids"></span></p>
+  <p class="help">Only Ryan’s phone moves the screen; every other phone just follows. This page moves only when the screen confirms a beat, so it always shows what is really on the projector. If this phone can’t reach the screen, advance on the classroom PC instead. If your screen dims, set Auto-Lock to Never.<br><span id="ids"></span></p>
 </main>
+
+<div id="pick" hidden><div class="pk">
+  <div class="pkh">Who are you?</div>
+  <div class="pks">Team 10 · Tiki pitch</div>
+  <button type="button" data-r="ryan" class="ctl"><b>Ryan</b><span>Controls the screen (the only clicker)</span></button>
+  <button type="button" data-r="omar"><b>Omar</b><span>Just your lines, and when to come in</span></button>
+  <button type="button" data-r="jeda"><b>Jeda</b><span>Just your lines, and when to come in</span></button>
+  <button type="button" data-r="aj"><b>AJ</b><span>Just your lines, and when to come in</span></button>
+  <button type="button" data-r="team"><b>Everyone else</b><span>Follow the whole script</span></button>
+</div></div>
 
 <footer>
   <div class="wl" id="wl" hidden></div>
@@ -168,10 +222,22 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
   var sent = [];             // test mode: what would have been published
 
   var followForced = Q.get('follow') === '1';
-  var follow = false;
-  try { follow = localStorage.getItem('t10sp-follow') === '1'; } catch (e) {}
-  if (followForced) follow = true;
+  var ROLES = {
+    ryan: { name: 'Ryan', ctl: true }, omar: { name: 'Omar', spk: true }, jeda: { name: 'Jeda', spk: true },
+    aj: { name: 'AJ', spk: true, note: 'Wear the Linda Henry hat. Point to it when you mention her.' }, team: { name: 'Everyone else' }
+  };
+  var role = String(Q.get('who') || '').toLowerCase();
+  if (!ROLES[role]) { try { role = localStorage.getItem('t10sp-role') || ''; } catch (e) { role = ''; } }
+  if (!ROLES[role]) role = '';
+  var follow = true;
+  function setRole(r) {
+    role = ROLES[r] ? r : '';
+    follow = followForced || !(ROLES[role] && ROLES[role].ctl);
+    pending = null; shownKey = '';
+    try { localStorage.setItem('t10sp-role', role); } catch (e) {}
+  }
 
+  function isMe(w) { return !!(role && ROLES[role] && ROLES[role].name === w); }
   function B(i) { return S[i] || { who: '', cue: 'Beat ' + i, shows: '', say: [] }; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function firstSay(b) { return (b.say && b.say[0] && b.say[0][1]) || ''; }
@@ -321,15 +387,96 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
   }, 15000);
   setInterval(function () { if (pending || (video && video.s === 'playing')) render(); }, 500);
 
-  // ---------- follow toggle ----------
-  var fb = $('follow');
-  fb.checked = follow;
-  if (followForced) { fb.disabled = true; $('fnote').textContent = ' (set by the link)'; }
-  fb.addEventListener('change', function () {
-    follow = fb.checked; pending = null;
-    try { localStorage.setItem('t10sp-follow', follow ? '1' : '0'); } catch (e) {}
-    render();
+  // ---------- who am I ----------
+  setRole(role);
+  function showPick(on) { $('pick').hidden = !on; }
+  $('pick').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-r]') : null;
+    if (!b) return;
+    var r = b.dataset.r;
+    if (r === 'ryan' && !window.confirm('This phone will control the screen. Only Ryan’s phone should. Continue?')) return;
+    setRole(r); showPick(false); window.scrollTo(0, 0); render();
   });
+  $('whob').addEventListener('click', function () { showPick(true); });
+  if (!role) showPick(true);
+
+  // ---------- one speaker's own lines ----------
+  function said(i, r) { return (B(i).say || []).filter(function (l) { return !l[2] && l[0] === r; }); }
+  function mineIn(i, r) { return said(i, r).length > 0; }
+  function myText(i, r) { return said(i, r).map(function (l) { return l[1]; }).join(' '); }
+  function turnsFor(r) {
+    var t = [], cur = null;
+    for (var i = 0; i < S.length; i++) if (mineIn(i, r)) {
+      if (cur && cur.end === i - 1) cur.end = i; else { cur = { start: i, end: i }; t.push(cur); }
+    }
+    return t;
+  }
+  function words(s) { return String(s || '').split(/\s+/).filter(Boolean); }
+  function tailW(s, n) { var w = words(s); return (w.length > n ? '…' : '') + w.slice(-n).join(' '); }
+  function headW(s, n) { var w = words(s); return w.slice(0, n).join(' ') + (w.length > n ? '…' : ''); }
+  function listenFor(start, r) {   // what is said (or happens) right before this speaker's first words
+    var say = B(start).say || [], k = -1;
+    for (var j = 0; j < say.length; j++) if (!say[j][2] && say[j][0] === r) { k = j; break; }
+    if (k > 0) { var p = say[k - 1]; return p[2] ? { who: p[0], t: p[1], dir: true } : { who: p[0], t: tailW(p[1], 9) }; }
+    var pb = B(start - 1);
+    if (pb.video) return { who: '', t: 'Stephen’s video ends', dir: true };
+    var ps = (pb.say || []).filter(function (l) { return !l[2]; }), q = ps[ps.length - 1];
+    return q ? { who: q[0], t: tailW(q[1], 9) } : { who: '', t: 'The screen is ready', dir: true };
+  }
+  function afterTurn(t) {
+    if (t.end >= LAST) return 'Then: silence until President Spinelli speaks.';
+    return 'Then ' + B(t.end + 1).who + ' takes over.';
+  }
+  function buildMine() {
+    var r = ROLES[role].name, box = $('mine'), n = deckN, T = turnsFor(r);
+    if (n == null) {
+      box.innerHTML = '<div class="st wait"><div class="stt">Waiting for the show…</div><div class="sts">This updates by itself once the show is open on the classroom PC.</div>'
+        + (TEST || !room ? '' : '<button class="ask" id="ask" type="button">Ask the screen again</button>') + '</div>';
+      return;
+    }
+    var cur = null, nxt = null;
+    T.forEach(function (t) { if (n >= t.start && n <= t.end) cur = t; else if (!nxt && t.start > n) nxt = t; });
+    var mode, turn;
+    if (cur) {
+      var s0 = (B(n).say || [])[0], firstMine = s0 && !s0[2] && s0[0] === r;
+      mode = (n === cur.start && !firstMine) ? 'ready' : 'on'; turn = cur;
+    } else if (nxt) { mode = nxt.start === n + 1 ? 'ready' : 'wait'; turn = nxt; }
+    else mode = isEnd(n) ? 'hush' : 'done';
+
+    var h = '';
+    if (mode === 'hush' || mode === 'done') {
+      h = mode === 'hush'
+        ? '<div class="st hush"><div class="stt">Silence.</div><div class="sts">Nobody talks until President Spinelli does.</div></div>'
+        : '<div class="st done"><div class="stt">You’re done.</div><div class="sts">Stay still and listen. At the very end: silence until President Spinelli speaks.</div></div>';
+      box.innerHTML = h; return;
+    }
+    var lf = listenFor(turn.start, r);
+    var lfh = '<div class="lf"><div class="lfl">' + (mode === 'wait' ? 'You come in after' : 'Come in right after') + '</div>'
+      + (lf.who ? '<div class="lfw">' + esc(lf.who) + '</div>' : '')
+      + '<div class="lft' + (lf.dir ? ' dir' : '') + '">' + (lf.dir ? esc(lf.t) : '“' + esc(lf.t) + '”') + '</div></div>';
+    if (mode === 'on') {
+      h += '<div class="st on"><div class="stt">You’re on</div><div class="sts">Keep talking. Ryan moves the screen with you.</div></div>';
+    } else if (mode === 'ready') {
+      h += '<div class="st ready"><div class="stt">Get ready: you’re next</div>' + lfh + '</div>';
+    } else {
+      h += '<div class="st wait"><div class="stt">Listen</div><div class="sts">' + esc(B(n).who) + ' is speaking. Your next part comes after ' + esc(lf.who || 'that') + '.</div>' + lfh + '</div>';
+    }
+    h += '<div class="tp"><div class="tph">' + (mode === 'on' ? 'Your lines' : 'Your next lines') + '</div>';
+    var first = true;
+    for (var i = turn.start; i <= turn.end; i++) {
+      var tx = myText(i, r); if (!tx) continue;
+      var cls = mode !== 'on' ? (first ? 'first' : '') : (i < n ? 'past' : i === n ? 'now' : '');
+      h += '<div class="tpl ' + cls + '">' + esc(tx) + '</div>'; first = false;
+    }
+    if (ROLES[role].note && T.indexOf(turn) === T.length - 1) h += '<div class="tpnote">' + esc(ROLES[role].note) + '</div>';
+    h += '<div class="tpend">' + esc(afterTurn(turn)) + '</div></div>';
+    box.innerHTML = h;
+    setTimeout(function () {   // keep the line being said on screen
+      var el = box.querySelector('.tpl.now');
+      if (el) { var r = el.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - (window.innerHeight - r.height) / 2)); }
+      else window.scrollTo(0, 0);
+    }, 30);
+  }
 
   // ---------- whole script ----------
   var list = $('list'), all = $('all');
@@ -351,7 +498,7 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
   }
   all.addEventListener('toggle', function () { if (all.open) requestAnimationFrame(centerRow); });
 
-  $('card').addEventListener('click', function (e) {
+  document.addEventListener('click', function (e) {
     if (!e.target || e.target.id !== 'ask') return;
     if (Date.now() - lastHello < 10000 || relay !== 'ok') { e.target.textContent = 'Asked. Give it a few seconds'; return; }
     hello(true);
@@ -399,7 +546,7 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
     if (b.end || !nb) { np.className = 'nextp end'; np.innerHTML = '<div class="endt">Last beat. Hold.</div>'; return; }
     np.className = 'nextp';
     var x = '<div class="eyebrow">' + (follow ? 'Next' : 'Next — tap when you hear:') + '</div>'
-      + '<div class="nwho">' + esc(nb.who) + ' <span>· beat ' + (deckN + 1) + '</span></div>'
+      + '<div class="nwho' + (isMe(nb.who) ? ' me' : '') + '">' + esc(isMe(nb.who) ? 'You (' + nb.who + ')' : nb.who) + ' <span>· beat ' + (deckN + 1) + '</span></div>'
       + '<div class="cue">' + esc(cueText(nb)) + '</div>'
       + '<div class="nshows"><span class="lbl">Then on screen</span>' + esc(nb.shows) + '</div>';
     if (nb.video) x += '<div class="nnote">Stephen’s video plays with sound (33 s)</div>';
@@ -408,6 +555,9 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
   }
   function render() {
     document.body.classList.toggle('follow', follow);
+    var spk = !!(ROLES[role] && ROLES[role].spk);
+    document.body.classList.toggle('spk', spk);
+    $('whob').textContent = role ? ROLES[role].name + ' · change' : 'Who are you?';
     var now = Date.now(), age = pending ? now - pending.sent : 0, late = !!pending && age >= 2500;
 
     // status pills
@@ -422,14 +572,15 @@ button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;touch-action:
     if (sendErr) p += pill('bad', sendErr);
     if (!S.length) p += pill('bad', 'script.js didn’t load: reload');
     else if (deckTotal && deckTotal !== S.length) p += pill('bad', 'Screen has ' + deckTotal + ' beats, phone has ' + S.length + ': reload');
-    if (follow) p += pill('', 'Follow only');
+    if (follow && !spk) p += pill('', 'Follow only');
     $('pills').innerHTML = p;
 
     // card + next panel: rebuilt only when what they show changes
-    var key = [deckN, follow, video && deckN === VIDEO_N ? video.s : ''].join('|');
+    var key = [deckN, follow, role, video && deckN === VIDEO_N ? video.s : ''].join('|');
     if (key !== shownKey) {
       shownKey = key;
       buildCard();
+      if (spk) buildMine();
       if (shownN !== deckN) {
         if (shownN !== undefined && deckN != null) {
           var c = $('card'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
