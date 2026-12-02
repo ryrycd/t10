@@ -35,6 +35,7 @@ const VIDEO = document.getElementById('v');
 const SHOT = qs.has('shot');
 let n = 0, pBase = 1, tBase = 0, rate = 0, clickAt = -1e9, queued = 0, started = false, t0 = performance.now(), hud = qs.has('hud'), relayState = 'off', videoState = 'loading';
 const N = BEATS.length;
+BEATS.forEach((b, i) => { b.video = !!(SCRIPT[i] && SCRIPT[i].video); });
 
 // ---------- assets ----------
 function b64buf(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
