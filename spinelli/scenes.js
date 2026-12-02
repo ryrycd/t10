@@ -264,7 +264,7 @@ function frontWall(g, L, o = {}) {
 const CAM0 = { x: 960, y: 540, z: 1 };
 const CAMW = { x: 1010, y: 560, z: 0.94 };
 // the ground-floor window of Olin 120 (bay 3 of the main wing), as a 16:9 rect
-Object.assign(OLIN120, { x: 1117.5, y: 668, w: 66.8, h: 37.6 });
+Object.assign(OLIN120, olin120Rect());
 
 function campusSky(g) { g.fillStyle = grad(g, 0, -362, 0, 784, [[0, '#4d7fae'], [0.6, '#a9c7dc'], [1, '#f3dcc0']]); g.fillRect(0, 0, W, H); }
 function campusAt(g, L, cam, o = {}) { withCam(g, cam, () => campus(g, L, o)); }

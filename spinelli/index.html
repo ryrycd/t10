@@ -33,7 +33,7 @@ const qs = new URLSearchParams(location.search);
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const VIDEO = document.getElementById('v');
 const SHOT = qs.has('shot');
-let n = 0, enterAt = -1e9, started = false, t0 = performance.now(), hud = qs.has('hud'), relayState = 'off', videoState = 'loading';
+let n = 0, pBase = 1, tBase = 0, rate = 0, clickAt = -1e9, queued = 0, started = false, t0 = performance.now(), hud = qs.has('hud'), relayState = 'off', videoState = 'loading';
 const N = BEATS.length;
 
 // ---------- assets ----------
@@ -58,26 +58,41 @@ function loadVideo() {
 loadVideo();
 
 // ---------- beats ----------
-function goTo(k, animate) {
-  k = Math.max(0, Math.min(N - 1, k | 0));
-  const prev = n;
-  if (k === n && animate) { sendAt(); return; }
-  n = k; enterAt = animate && k === prev + 1 ? performance.now() : -1e9;
-  // video
+// A click during a beat's arrival never jump-cuts: the rest of that move plays fast (0.35 s), then the next beat starts.
+const curP = now => clamp(pBase + (now - tBase) * rate);
+function videoFor(prev) {
   if (BEATS[n].video) {
     if (prev !== n) { try { VIDEO.currentTime = 0; } catch (e) {} }
-    const delay = enterAt > 0 ? 700 : 0;
+    const delay = rate > 0 ? 700 : 0;
     setTimeout(() => { if (BEATS[n].video) { VIDEO.muted = false; VIDEO.play().then(() => { videoState = 'playing'; send({ from: 'deck', t: 'video', s: 'playing', dur: VIDEO.duration || 33 }); }).catch(() => { VIDEO.muted = true; VIDEO.play().catch(() => {}); videoState = 'playing MUTED (click the screen once to allow sound)'; }); } }, delay);
   } else if (!VIDEO.paused) VIDEO.pause();
-  sendAt(); drawHud();
 }
-const next = () => goTo(n + 1, true), back = () => goTo(n - 1, false);
+function startBeat(k, now) {
+  const prev = n; n = k; pBase = 0; tBase = now; clickAt = now;
+  rate = queued > 0 ? 1 / 350 : 1 / (BEATS[n].dur * 1000);
+  videoFor(prev); drawHud(); hideStart();
+}
+function goTo(k, animate) {
+  k = Math.max(0, Math.min(N - 1, k | 0));
+  const now = performance.now(), tgt = n + queued;
+  if (animate && k === tgt) { sendAt(); return; }
+  if (animate && k === tgt + 1) {
+    const p = curP(now);
+    if (p < 1 || queued > 0) { pBase = p; tBase = now; rate = Math.max(rate, (1 - p) / 350); queued++; }
+    else startBeat(k, now);
+    sendAt(); drawHud(); return;
+  }
+  const prev = n; queued = 0; n = k; pBase = 1; tBase = 0; rate = 0; clickAt = -1e9;
+  videoFor(prev); sendAt(); drawHud(); hideStart();
+}
+const next = () => goTo(n + queued + 1, true), back = () => goTo(n + queued - 1, false);
+function hideStart() { document.getElementById('start').style.display = 'none'; }
 
 // ---------- relay (phone remote) via ntfy.sh ----------
 const room = qs.get('room') || window.ROOM;
 let sendTimer = 0;
 function send(m) { if (qs.has('norelay') || SHOT) return; fetch('https://ntfy.sh/' + room + '?cache=no', { method: 'POST', body: JSON.stringify(m) }).catch(() => {}); }
-function sendAt() { clearTimeout(sendTimer); sendTimer = setTimeout(() => send({ from: 'deck', t: 'at', n, total: N, ts: Date.now() }), 150); }
+function sendAt() { clearTimeout(sendTimer); sendTimer = setTimeout(() => send({ from: 'deck', t: 'at', n: n + queued, total: N, ts: Date.now() }), 150); }
 function relay() {
   if (qs.has('norelay') || SHOT || !window.EventSource) return;
   const es = new EventSource('https://ntfy.sh/' + room + '/sse');
@@ -119,18 +134,20 @@ function drawHud() {
   const h = document.getElementById('hud');
   h.style.display = hud ? 'block' : 'none'; if (!hud) return;
   const b = SCRIPT[n] || {}, nx = SCRIPT[n + 1];
-  h.textContent = `Beat ${n} / ${N - 1} · ${b.who || ''}\nOn screen: ${b.shows || ''}\nNext: ${nx ? nx.who + ' — “' + nx.cue + '”' : '(end)'}\nRemote: ${relayState} · room ${room}\nVideo: ${videoState}`;
+  h.textContent = `Beat ${n}${queued ? ' (+' + queued + ' queued)' : ''} / ${N - 1} · ${b.who || ''}\nOn screen: ${b.shows || ''}\nNext: ${nx ? nx.who + ' — “' + nx.cue + '”' : '(end)'}\nRemote: ${relayState} · room ${room}\nVideo: ${videoState}`;
 }
 
 // ---------- render ----------
 function render(now) {
   const L = SHOT ? +(qs.get('L') || 3) : (now - t0) / 1000;
-  const t = SHOT ? +(qs.get('t') || 99) : (now - enterAt) / 1000;
+  let p;
+  if (SHOT) p = +(qs.get('p') ?? 1);
+  else { p = curP(now); if (p >= 1 && queued > 0) { queued--; startBeat(n + 1, now); p = 0; } }
+  const t = SHOT ? +(qs.get('t') || 99) : (now - clickAt) / 1000;
   const B = BEATS[n];
-  const p = SHOT ? +(qs.get('p') ?? 1) : clamp(t / B.dur);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   try { B.draw(g, p, L, t); } catch (e) { console.error('beat', n, e); g.fillStyle = '#123b41'; g.fillRect(0, 0, W, H); }
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
   finish(g);
 }
 function loop(now) { render(now); requestAnimationFrame(loop); }
@@ -144,7 +161,7 @@ Promise.all([fontsReady, imgsReady]).then(() => {
     else go();
     return;
   }
-  if (qs.has('beat')) { n = Math.max(0, Math.min(N - 1, +qs.get('beat'))); }
+  if (qs.has('beat')) { n = Math.max(0, Math.min(N - 1, +qs.get('beat'))); hideStart(); }
   drawHud(); relay(); sendAt();
   requestAnimationFrame(loop);
 });

@@ -124,46 +124,58 @@ function palm(g, x, y, s, lean, col, col2) {
 const OLIN = { x: 360, y: 300, w: 1180, base: 760 };      // set coords
 const OLIN120 = { x: 1095, y: 610, w: 96, h: 120 };        // the ground-floor window we fly into (16:9-ish after fit)
 OLIN120.h = OLIN120.w * H / W;
-function olinBay(g, x, y, w, h, floors, seed) {
-  const r = rng(seed), fh = h / floors;
-  for (let f = 0; f < floors; f++) {
-    const yy = y + f * fh;
-    // glass grid
-    g.fillStyle = PAL.glass; g.fillRect(x + w * 0.16, yy + fh * 0.18, w * 0.68, fh * 0.7);
-    const lit = r() < 0.35;
-    g.fillStyle = lit ? '#ffe3a3' : PAL.glassD; g.fillRect(x + w * 0.2, yy + fh * 0.24, w * 0.6, fh * 0.6);
-    g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.moveTo(x + w * 0.2, yy + fh * 0.24); g.lineTo(x + w * 0.45, yy + fh * 0.24); g.lineTo(x + w * 0.2, yy + fh * 0.55); g.fill();
-    g.fillStyle = PAL.trim;
-    for (let k = 1; k < 3; k++) g.fillRect(x + w * 0.2 + w * 0.6 * k / 3 - 1.5, yy + fh * 0.24, 3, fh * 0.6);
-    g.fillRect(x + w * 0.2, yy + fh * 0.5, w * 0.6, 3);
+// Olin Hall, from the real building: thick brick piers, recessed green-glass bays with white mullions and grey spandrels,
+// a deep white cornice carried on big angled white brackets, a glass clerestory on the main wing, a pink granite base.
+const OLINW = { base: 770, left: { x: 300, w: 560, top: 470, bays: 5 }, conn: { x: 860, w: 70 }, main: { x: 930, w: 670, top: 420, bays: 6 } };
+function olinBays(g, x, w, top, bays, floors, litFn) {
+  const base = OLINW.base, bw = w / bays, pw = 30, fh = (base - top) / floors;
+  g.fillStyle = PAL.brick; g.fillRect(x, top, w, base - top);
+  for (let i = 0; i < bays; i++) {
+    const bx = x + i * bw + pw / 2, bwi = bw - pw;
+    g.fillStyle = PAL.brickD; g.fillRect(bx, top, bwi, base - top);           // recess
+    for (let f = 0; f < floors; f++) {
+      const fy = top + f * fh, ground = f === floors - 1;
+      const gy = fy + 12, gh = fh - (ground ? 44 : 34);
+      const lit = litFn ? litFn(i, f) : 0;
+      g.fillStyle = lit ? '#ffe2a0' : '#7f9f99'; g.fillRect(bx + 6, gy, bwi - 12, gh);
+      if (!lit) { g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.moveTo(bx + 6, gy); g.lineTo(bx + 6 + (bwi - 12) * 0.55, gy); g.lineTo(bx + 6, gy + gh * 0.7); g.fill(); }
+      g.fillStyle = PAL.trim; const mx = bx + 6, mw = bwi - 12;
+      g.fillRect(mx, gy + gh * 0.28, mw, 3); g.fillRect(mx + mw / 3 - 1.5, gy, 3, gh); g.fillRect(mx + mw * 2 / 3 - 1.5, gy, 3, gh);
+      g.strokeStyle = PAL.trim; g.lineWidth = 4; g.strokeRect(mx, gy, mw, gh);
+      if (ground) { g.fillStyle = PAL.brick; g.fillRect(bx, gy + gh + 2, bwi, base - gy - gh - 2); g.fillStyle = '#d9d2c6'; g.fillRect(bx - 2, gy + gh, bwi + 4, 6); }
+      else { g.fillStyle = '#cdc8bf'; g.fillRect(bx + 4, gy + gh + 2, bwi - 8, fh - gh - 14); }
+    }
   }
+  for (let i = 0; i <= bays; i++) { const px = x + i * bw - pw / 2; g.fillStyle = PAL.brick; g.fillRect(px, top, pw, base - top); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(px + pw - 6, top, 6, base - top); }
+  g.fillStyle = '#c9a99a'; g.fillRect(x - 14, base - 16, w + 28, 16);
+}
+function cornice(g, x, w, y, bays) {
+  const bw = w / bays;
+  g.fillStyle = 'rgba(0,0,0,0.13)'; g.fillRect(x - 40, y + 34, w + 80, 14);
+  for (let i = 0; i <= bays; i++) { const px = x + i * bw; g.fillStyle = '#efe9df'; g.beginPath(); g.moveTo(px - 15, y + 82); g.lineTo(px + 15, y + 82); g.lineTo(px + 30, y + 30); g.lineTo(px - 30, y + 30); g.closePath(); g.fill(); g.fillStyle = '#d6cfc3'; g.beginPath(); g.moveTo(px + 15, y + 82); g.lineTo(px + 30, y + 30); g.lineTo(px + 22, y + 30); g.lineTo(px + 8, y + 82); g.fill(); }
+  g.fillStyle = PAL.trim; g.fillRect(x - 44, y, w + 88, 32); g.fillStyle = '#ddd6ca'; g.fillRect(x - 44, y + 26, w + 88, 6);
+  g.fillStyle = '#ffffff'; g.fillRect(x - 48, y - 6, w + 96, 8);
 }
 function olinHall(g, L, lit120 = 0) {
-  const { x, y, w, base } = OLIN;
+  const { left: l, conn: c, main: m, base } = OLINW;
   // left two-storey wing
-  const lx = x, lw = w * 0.38, ltop = y + 150;
-  wing(g, lx, ltop, lw, base - ltop, 2, 5, 11);
-  // main three-storey wing (slightly forward)
-  const mx = x + w * 0.34, mw = w * 0.66, mtop = y;
-  wing(g, mx, mtop, mw, base - mtop, 3, 7, 12);
-  // the Olin 120 window glows
-  if (lit120 > 0) { g.fillStyle = `rgba(255,214,140,${0.9 * lit120})`; g.fillRect(OLIN120.x, OLIN120.y, OLIN120.w, OLIN120.h * 1.4); }
-  // granite plinth + steps
-  g.fillStyle = '#c9a99a'; g.fillRect(x - 20, base, w + 40, 18);
+  olinBays(g, l.x, l.w, l.top, l.bays, 2, null);
+  cornice(g, l.x, l.w, l.top - 32, l.bays);
+  // glass connector with its white canopy
+  g.fillStyle = '#5f7d7b'; g.fillRect(c.x, m.top - 20, c.w, base - m.top + 20);
+  g.fillStyle = PAL.trim; for (let y = m.top; y < base; y += 58) g.fillRect(c.x, y, c.w, 5);
+  g.fillStyle = PAL.trim; g.fillRect(c.x - 24, base - 120, c.w + 48, 12);
+  // main wing: clerestory band above, two storeys of bays below
+  g.fillStyle = '#6f8f8a'; g.fillRect(m.x + 22, m.top - 100, m.w - 44, 70);
+  g.fillStyle = PAL.trim; for (let i = 0; i <= 14; i++) g.fillRect(m.x + 22 + i * (m.w - 44) / 14 - 2, m.top - 100, 4, 70);
+  g.fillStyle = '#ffffff'; g.fillRect(m.x - 10, m.top - 124, m.w + 20, 24); g.fillStyle = '#ddd6ca'; g.fillRect(m.x - 10, m.top - 104, m.w + 20, 5);
+  olinBays(g, m.x, m.w, m.top, m.bays, 2, (i, f) => (lit120 > 0 && f === 1 && i === 2) ? 1 : (L !== undefined && (i * 3 + f) % 7 === 3 ? 1 : 0));
+  cornice(g, m.x, m.w, m.top - 32, m.bays);
 }
-function wing(g, x, top, w, h, floors, bays, seed) {
-  const bw = w / bays;
-  g.fillStyle = PAL.brick; g.fillRect(x, top + 30, w, h - 30);
-  for (let i = 0; i < bays; i++) olinBay(g, x + i * bw, top + 40, bw, h - 50, floors, seed * 10 + i);
-  // brick piers between bays + white floor bands
-  for (let i = 0; i <= bays; i++) { g.fillStyle = PAL.brick; g.fillRect(x + i * bw - bw * 0.12, top + 30, bw * 0.24, h - 30); g.fillStyle = PAL.brickD; g.fillRect(x + i * bw + bw * 0.06, top + 30, bw * 0.06, h - 30); }
-  const fh = (h - 50) / floors;
-  g.fillStyle = PAL.trim; for (let f = 1; f < floors; f++) g.fillRect(x - 6, top + 40 + f * fh - 4, w + 12, 9);
-  // roof: deep white eave on angled brackets
-  g.fillStyle = PAL.trim; g.fillRect(x - 46, top, w + 92, 26); g.fillStyle = '#d9d2c6'; g.fillRect(x - 46, top + 22, w + 92, 6);
-  g.fillStyle = PAL.trim;
-  for (let i = 0; i <= bays; i++) { const bx = x + i * bw; g.beginPath(); g.moveTo(bx - 12, top + 26); g.lineTo(bx + 12, top + 26); g.lineTo(bx + 4, top + 64); g.lineTo(bx - 4, top + 64); g.fill(); }
-  g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x, top + 28, w, 14);
+function olin120Rect() { // the lit ground-floor window of bay 3 in the main wing, as a 16:9 rect
+  const m = OLINW.main, bw = m.w / m.bays, pw = 30, fh = (OLINW.base - m.top) / 2;
+  const bx = m.x + 2 * bw + pw / 2, bwi = bw - pw, gx = bx + 6, gw = bwi - 12, gy = m.top + fh + 12, gh = fh - 44;
+  const h = gw * 9 / 16; return { x: gx, y: gy + gh * 0.28 + 3 + (gh * 0.72 - 3 - h) / 2, w: gw, h };
 }
 function babsonGlobe(g, cx, cy, R, rot, L) { // the Babson World Globe sculpture on its plinth
   g.fillStyle = '#d8d0c4'; rr(g, cx - R * 0.7, cy + R * 0.95, R * 1.4, R * 0.16, 6); g.fill();
@@ -177,7 +189,7 @@ function campus(g, L, o = {}) {
   const r = rng(3);
   for (let i = 0; i < 26; i++) { const x = -200 + i * 95 + r() * 40; pine(g, x, 770, 300 + r() * 220, '#24503d', '#2c5f48'); }
   // Coleman Hall (Georgian brick, arched windows) behind the globe, right
-  const cx0 = 1560, ctop = 470;
+  const cx0 = 1660, ctop = 470;
   g.fillStyle = '#9b4434'; g.fillRect(cx0, ctop, 700, 300);
   g.fillStyle = '#efe7da'; g.fillRect(cx0 - 10, ctop - 14, 720, 16);
   for (let i = 0; i < 6; i++) { const wx = cx0 + 40 + i * 110; g.fillStyle = '#efe7da'; rr(g, wx - 5, ctop + 50, 70, 190, [35, 35, 0, 0]); g.fill(); g.fillStyle = '#56707a'; rr(g, wx, ctop + 55, 60, 180, [30, 30, 0, 0]); g.fill(); g.fillStyle = '#efe7da'; g.fillRect(wx + 28, ctop + 55, 4, 180); g.fillRect(wx, ctop + 140, 60, 4); }
@@ -191,10 +203,10 @@ function campus(g, L, o = {}) {
   if (o.noGlobe) { g.fillStyle = '#d8d0c4'; rr(g, GLOBE.x - GLOBE.r * 0.7, GLOBE.y + GLOBE.r * 0.95, GLOBE.r * 1.4, GLOBE.r * 0.16, 6); g.fill(); g.fillStyle = '#bdb4a7'; rr(g, GLOBE.x - GLOBE.r * 0.5, GLOBE.y + GLOBE.r * 0.82, GLOBE.r, GLOBE.r * 0.16, 6); g.fill(); }
   else babsonGlobe(g, GLOBE.x, GLOBE.y, GLOBE.r, -40 + L * 4, L);
   // near trees framing
-  roundTree(g, 120, 900, 380, '#2f6b45', '#3f7d4e');
+  roundTree(g, 120, 900, 380, '#2f6b45', '#3f7d4e'); roundTree(g, 640, 800, 210, '#4f8f4a', '#69a85a');
   if (o.people) for (let i = 0; i < 4; i++) person(g, 520 + i * 160, 900 + i * -20, 0.55, { shirt: [PAL.green, PAL.gold, '#2c5aa0', PAL.coral][i], skin: SKIN[i], hair: HAIR[i] });
 }
-const GLOBE = { x: 1740, y: 600, r: 120 };
+const GLOBE = { x: 1765, y: 600, r: 120 };
 
 // ================= SET: Olin 120, a Babson tiered case classroom =================
 // From the real rooms: curved U-shaped tiers of light maple desks with black mesh chairs, dark carpet, warm downlights,
