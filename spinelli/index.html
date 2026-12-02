@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Team 10 · Sarasota</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;cursor:default}
+body.hidecursor{cursor:none}
+canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;background:#000}
+#black{position:fixed;inset:0;background:#000;display:none;z-index:5}
+#start{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6vh;z-index:6;cursor:pointer}
+#start div{font:600 18px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff3dc;background:rgba(10,40,45,.82);border:1px solid rgba(255,243,220,.25);padding:14px 22px;border-radius:12px;text-align:center}
+#start small{display:block;font-weight:400;opacity:.75;font-size:14px}
+#hud{position:fixed;left:12px;top:12px;z-index:7;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#fff;background:rgba(0,0,0,.72);padding:10px 12px;border-radius:8px;max-width:520px;display:none;white-space:pre-wrap}
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="black"></div>
+<div id="start"><div>Click once to start (turns on Stephen’s sound and goes full screen)<small>→ / Space / clicker = next · ← = back · F full screen · B black · P status</small></div></div>
+<div id="hud"></div>
+<video id="v" playsinline preload="auto" style="display:none"></video>
+<script src="fonts.js"></script>
+<script src="geo.js"></script>
+<script src="script.js"></script>
+<script src="core.js"></script>
+<script src="scenes.js"></script>
+<script src="scenes2.js"></script>
+<script>
+'use strict';
+const qs = new URLSearchParams(location.search);
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const VIDEO = document.getElementById('v');
+const SHOT = qs.has('shot');
+let n = 0, enterAt = -1e9, started = false, t0 = performance.now(), hud = qs.has('hud'), relayState = 'off', videoState = 'loading';
+const N = BEATS.length;
+
+// ---------- assets ----------
+function b64buf(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+const fontsReady = Promise.all([
+  new FontFace('Archivo', b64buf(FONTDATA.archivo), { weight: '100 900', stretch: '62% 125%' }).load(),
+  new FontFace('Fraunces', b64buf(FONTDATA.fraunces), { weight: '100 900' }).load(),
+]).then(fs => fs.forEach(f => document.fonts.add(f))).catch(e => console.warn('fonts', e));
+const IMG = {};
+const imgsReady = Promise.all(Object.entries({ stephen: 'media/stephen_face.jpg', team: 'media/team_cover.jpg', dinner: 'media/team_dinner.jpg' })
+  .map(([k, src]) => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = src; IMG[k] = im; })));
+// Stephen's video: pull the whole file into memory when served over http (no buffering mid-pitch); plain src offline.
+function loadVideo() {
+  const src = 'media/stephen_720.mp4';
+  if (SHOT) { VIDEO.src = src; videoState = 'shot'; return; }
+  if (location.protocol.startsWith('http')) {
+    fetch(src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { VIDEO.src = URL.createObjectURL(b); videoState = 'ready (in memory)'; })
+      .catch(() => { VIDEO.src = src; videoState = 'streaming'; });
+  } else { VIDEO.src = src; videoState = 'ready (file)'; }
+  VIDEO.addEventListener('ended', () => { videoState = 'ended'; send({ from: 'deck', t: 'video', s: 'ended' }); });
+}
+loadVideo();
+
+// ---------- beats ----------
+function goTo(k, animate) {
+  k = Math.max(0, Math.min(N - 1, k | 0));
+  const prev = n;
+  if (k === n && animate) { sendAt(); return; }
+  n = k; enterAt = animate && k === prev + 1 ? performance.now() : -1e9;
+  // video
+  if (BEATS[n].video) {
+    if (prev !== n) { try { VIDEO.currentTime = 0; } catch (e) {} }
+    const delay = enterAt > 0 ? 700 : 0;
+    setTimeout(() => { if (BEATS[n].video) { VIDEO.muted = false; VIDEO.play().then(() => { videoState = 'playing'; send({ from: 'deck', t: 'video', s: 'playing', dur: VIDEO.duration || 33 }); }).catch(() => { VIDEO.muted = true; VIDEO.play().catch(() => {}); videoState = 'playing MUTED (click the screen once to allow sound)'; }); } }, delay);
+  } else if (!VIDEO.paused) VIDEO.pause();
+  sendAt(); drawHud();
+}
+const next = () => goTo(n + 1, true), back = () => goTo(n - 1, false);
+
+// ---------- relay (phone remote) via ntfy.sh ----------
+const room = qs.get('room') || window.ROOM;
+let sendTimer = 0;
+function send(m) { if (qs.has('norelay') || SHOT) return; fetch('https://ntfy.sh/' + room + '?cache=no', { method: 'POST', body: JSON.stringify(m) }).catch(() => {}); }
+function sendAt() { clearTimeout(sendTimer); sendTimer = setTimeout(() => send({ from: 'deck', t: 'at', n, total: N, ts: Date.now() }), 150); }
+function relay() {
+  if (qs.has('norelay') || SHOT || !window.EventSource) return;
+  const es = new EventSource('https://ntfy.sh/' + room + '/sse');
+  es.onopen = () => { relayState = 'connected'; drawHud(); };
+  es.onerror = () => { relayState = 'reconnecting'; drawHud(); };
+  es.onmessage = e => {
+    let m; try { const d = JSON.parse(e.data); if (d.event && d.event !== 'message') return; m = JSON.parse(d.message); } catch (_) { return; }
+    if (!m || m.from !== 'remote') return;
+    if (m.t === 'go' && Number.isFinite(m.n)) goTo(m.n, true);
+    else if (m.t === 'hello') sendAt();
+  };
+}
+
+// ---------- input ----------
+let lastKey = 0;
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); const now = performance.now(); if (now - lastKey < 250) return; lastKey = now; startOnce(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); back(); }
+  else if (k === 'Home' || k === 'r' || k === 'R') goTo(0, false);
+  else if (k === 'f' || k === 'F') toggleFull();
+  else if (k === 'b' || k === 'B' || k === '.') { const b = document.getElementById('black'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
+  else if (k === 'p' || k === 'P') { hud = !hud; drawHud(); }
+  else if (k === 'm' || k === 'M') VIDEO.muted = !VIDEO.muted;
+  else if (k === 'g' || k === 'G') { const v = prompt('Go to beat (0–' + (N - 1) + ')', n); if (v !== null && v !== '') goTo(+v, false); }
+});
+function toggleFull() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
+function startOnce() {
+  if (started) return; started = true;
+  document.getElementById('start').style.display = 'none';
+  // unlock sound for later: a muted play/pause inside the click
+  VIDEO.muted = true; VIDEO.play().then(() => { if (!BEATS[n].video) { VIDEO.pause(); VIDEO.currentTime = 0; } VIDEO.muted = false; }).catch(() => { VIDEO.muted = false; });
+}
+document.getElementById('start').addEventListener('click', () => { startOnce(); toggleFull(); });
+cv.addEventListener('click', () => { if (!started) { startOnce(); return; } const now = performance.now(); if (now - lastKey < 350) return; lastKey = now; next(); });
+let idle = 0; addEventListener('mousemove', () => { document.body.classList.remove('hidecursor'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('hidecursor'), 1800); });
+
+function drawHud() {
+  const h = document.getElementById('hud');
+  h.style.display = hud ? 'block' : 'none'; if (!hud) return;
+  const b = SCRIPT[n] || {}, nx = SCRIPT[n + 1];
+  h.textContent = `Beat ${n} / ${N - 1} · ${b.who || ''}\nOn screen: ${b.shows || ''}\nNext: ${nx ? nx.who + ' — “' + nx.cue + '”' : '(end)'}\nRemote: ${relayState} · room ${room}\nVideo: ${videoState}`;
+}
+
+// ---------- render ----------
+function render(now) {
+  const L = SHOT ? +(qs.get('L') || 3) : (now - t0) / 1000;
+  const t = SHOT ? +(qs.get('t') || 99) : (now - enterAt) / 1000;
+  const B = BEATS[n];
+  const p = SHOT ? +(qs.get('p') ?? 1) : clamp(t / B.dur);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  try { B.draw(g, p, L, t); } catch (e) { console.error('beat', n, e); g.fillStyle = '#123b41'; g.fillRect(0, 0, W, H); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  finish(g);
+}
+function loop(now) { render(now); requestAnimationFrame(loop); }
+Promise.all([fontsReady, imgsReady]).then(() => {
+  sceneInit();
+  if (SHOT) {
+    n = Math.max(0, Math.min(N - 1, +qs.get('shot') || 0));
+    document.getElementById('start').style.display = 'none';
+    const go = () => { render(performance.now()); window.__ready = true; };
+    if (BEATS[n].video) { VIDEO.addEventListener('seeked', go, { once: true }); VIDEO.addEventListener('loadeddata', () => { VIDEO.currentTime = +(qs.get('vt') || 12); }, { once: true }); VIDEO.load(); setTimeout(go, 4000); }
+    else go();
+    return;
+  }
+  if (qs.has('beat')) { n = Math.max(0, Math.min(N - 1, +qs.get('beat'))); }
+  drawHud(); relay(); sendAt();
+  requestAnimationFrame(loop);
+});
+</script>
+</body></html>
