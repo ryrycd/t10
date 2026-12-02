@@ -1,8 +1,11 @@
-// gate.js: password screen for every Team 10 page. Once the right password is entered on a device, it is remembered there.
+// gate.js: password screen for every Team 10 page. Each new tab or window asks for it once.
 (function () {
   var KEY = 't10-pass', H = '7eb7a5c2bc40e3d36e30c28204831d1296b70e3dfe37df2bc48a43fe754d3908';
-  function get() { try { return localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) { return null; } }
-  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) { try { sessionStorage.setItem(KEY, v); } catch (e2) {} } }
+  // Remembered only in this tab (survives reloads and moving between Team 10 pages); every new tab or window asks again.
+  try { localStorage.removeItem(KEY); } catch (e) {}   // forget the old 'remember on this device forever'
+  var mem = null;
+  function get() { try { return sessionStorage.getItem(KEY) || mem; } catch (e) { return mem; } }
+  function put(v) { mem = v; try { sessionStorage.setItem(KEY, v); } catch (e) {} }
   if (get() === H) return;
   var locked = true;
   // Keep page shortcuts (numbers, F, R, arrows...) from firing while the password is typed.
