@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><script src="/t10/gate.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2a070d">
+<title>Team 10 Awards · Remote + script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a070d;--card:#3a0b14;--ink:#f6ecdc;--mute:#d8c3a8;--gold:#e0bd6a;--gold2:#a9822f;--line:rgba(224,189,106,.3);--ok:#7fd49b;--bad:#ff8f8f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Inter,system-ui,sans-serif;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:rgba(42,7,13,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font:700 20px/1.1 "Bodoni Moda",Georgia,serif;color:var(--gold);margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.ok{border-color:rgba(127,212,155,.5);color:var(--ok)}
+.pill.bad{border-color:rgba(255,143,143,.5);color:var(--bad)}
+.pill.scr{border-color:var(--gold2);color:var(--gold)}
+label.fo{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}
+label.fo input{width:18px;height:18px;accent-color:var(--gold)}
+main{padding:10px 12px 0}
+.beat{background:var(--card);border:1px solid transparent;border-radius:14px;padding:14px 16px 6px;margin:0 0 12px;scroll-margin-top:96px;transition:opacity .2s,border-color .2s}
+.beat.done{opacity:.45}
+.beat.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.bh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:13px;color:var(--mute);margin-bottom:8px}
+.bh b{font:700 17px/1.2 "Bodoni Moda",Georgia,serif;color:var(--gold)}
+.rd{border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:2px 9px;font-weight:600}
+.beat p{margin:0 0 12px}
+.beat p.cue{font-style:italic;color:var(--mute);font-size:16px}
+.beat p b{color:var(--gold)}
+.tap{display:flex;align-items:center;gap:8px;margin:4px -16px 0;padding:10px 16px;border-top:1px dashed var(--line);color:var(--gold);font-size:14px;font-weight:600}
+.tap span{color:var(--mute);font-weight:400}
+.end{color:var(--mute);text-align:center;font-size:14px;padding:10px 0 20px}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(18,2,5,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.warn{color:var(--bad);font-size:14px;text-align:center;margin:0 0 8px;font-weight:600}
+.btns{display:flex;gap:10px}
+.btns button{appearance:none;border:0;border-radius:16px;font-family:Inter,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#back{flex:0 0 84px;background:#3a0b14;color:var(--mute);border:1px solid var(--line);font-size:15px;font-weight:600}
+#next{flex:1;background:var(--gold);color:#2a070d;padding:12px 10px;min-height:76px}
+#next:active{transform:scale(.98)}
+#next[disabled],#back[disabled]{opacity:.4}
+#next .big{font-weight:800;font-size:24px;letter-spacing:.04em;line-height:1}
+#next .sm{font-size:13px;font-weight:600;margin-top:5px;opacity:.85}
+.goto{display:block;margin:6px auto 0;background:none;border:0;color:var(--mute);font:500 13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+</style></head>
+<body>
+<header>
+  <div class="top"><h1>Team 10 Awards</h1><label class="fo"><input type="checkbox" id="follow"> Follow only</label></div>
+  <div class="pills" id="pills"></div>
+</header>
+<main id="list"></main>
+<footer>
+  <p class="warn" id="warn" hidden></p>
+  <div class="btns">
+    <button id="back" type="button" aria-label="Back one slide">‹ Back</button>
+    <button id="next" type="button"><div class="big">NEXT</div><div class="sm" id="nsm"></div></button>
+  </div>
+</footer>
+<script>
+(() => {
+const BEATS = [{"label": "Welcome", "shows": "Title: The Team 10 Awards", "reader": "Ryan & Jeda", "paras": [{"who": "Ryan", "t": "Welcome to the first, and probably only, Team 10 Awards."}, {"who": "Jeda", "t": "Ryan and I went back through everything: all 26 of our group chats, more than five thousand messages, every recording, every pitch. Okay, Claude helped."}, {"who": "Ryan", "t": "Thirty-six days from 11th place to 1st. Seven restaurants, one cardboard boat, one gorilla mask, a sword, and a trip to Florida that started as a joke."}, {"who": "Jeda", "t": "Some of these awards are made up. All of them are earned. Every winner also gets an official portrait, painted by an AI that has never met you. We apologize in advance."}]}, {"label": "Master of Tea-remonies", "shows": "Envelope: Master of Tea-remonies", "reader": "Ryan", "paras": [{"t": "Our first award is served the way Michael serves tea: one pour at a time."}]}, {"label": "Michael Jiang", "shows": "Portrait: Michael Jiang", "reader": "Ryan", "paras": [{"t": "In a real tea service you throw out the first pour, to wake the tea up. So here’s ours. On October 7th, Michael’s first day, I fell off a ladder mid-pitch. His first text to me: “You are a tough man to survive that fall Ryan, respect!” He joined anyway."}, {"t": "Second pour: the host. A week later he had all of us over for tea. He served mooncakes because “I know a lot of you guys have a sweet tooth.” He poured a tea from 1988, which is older than everyone on this team. And right before we left: “Before you guys go, I actually grab the gift.” Pandas from Chengdu. Michael, the tea was the gift. A month later he had us all back and made us steak. Honestly, it’s been rough going back to Snapple."}, {"cue": "Pause. “Steeping.”"}, {"t": "Third pour: the builder. The hand. The dragon head. The puppet house. A Fruit Ninja bomb, which is how Omar ended up texting the group, “Michael is making a bomb.” When the hand went missing the night before a pitch: “I can make one tmr morning.” And he did. Now he builds with AI too: today, while he sold gift cards on the dock, his Claude pitched sixteen news outlets, and an alum wrote back, “Happy to put some $ towards this.”"}, {"t": "Fourth pour: the believer. His own tea pitch, we rehearsed three times and never ran. For the record, Michael: it’s still steeping. But in November he texted the team, “We should do a team bonding when we win!” Not if. When. Michael, this is the team bonding."}, {"t": "He brought a pirate hat for our airline captain: “I thought it’s a captain for a boat. My bad.” Michael, we’re on a boat tomorrow morning. You were right all along."}, {"t": "Last pour. Michael says even the fiftieth serving from one pot is “very very mild, but not mild enough that you won’t taste its flavor.” After that first tea night I texted Jeda, “Michael taught me a thing or two today about how to treat people right.” You wrote that you hope we keep a lifelong friendship. Michael, we’ve got a lot of pours left. Master of Tea-remonies."}]}, {"label": "The Flying Dutchman Award", "shows": "Envelope: The Flying Dutchman Award", "reader": "Ryan", "paras": [{"t": "In the legend, the Flying Dutchman is a ship that can never reach port. Ours reached every single one. So tonight I’m reading from the ship’s log."}]}, {"label": "Jilles Wildenbeest", "shows": "Portrait: Jilles Wildenbeest", "reader": "Ryan", "paras": [{"t": "September 10th. First message from the ship, a two-minute voice note: “I’m not really used to these voice messages, but I like this way of communicating, so let’s try it.” He made us two promises. One: “You can count on me when it comes to commitments.” Two: “I hope to get better at presenting… that’s also one of the reasons why I came to the States.” Log them both."}, {"t": "September 30th. God, creator of light, forgets his lightbulb. And his jacket, for the third time in two weeks."}, {"t": "October 20th, 11:35 AM: “Whats the thought behind the cardboard boat?” By that evening he’s building it. The next day he rows it into Vietnam in a nón lá, with the line we gave him: “I’m Dutch, so obviously I got the boat.”"}, {"t": "Then the boat went home with him. So did everything else. His dorm room now holds the boat, the dragon heads, the giant hand, the AJ poster and, quote, “Look at my new poster”: Ryan as Kim Kardashian, taped to his wall. Jilles lives in the Team 10 museum."}, {"t": "December 2nd. I ask him to print the scripts for President Spinelli. His entire reply: “Yes, A4?”"}, {"t": "December 3rd. Omar’s bike tire gives out on the FedEx run. The Dutchman arrives by Zipcar."}, {"t": "Tomorrow, 8:15 AM: his first boat that isn’t made of cardboard."}, {"t": "Now, those two promises. “You can count on me”: that’s every line in this log. “I hope to get better at presenting”: by October I was telling Michael his public speaking had “increased tremendously.” It hasn’t stopped since."}, {"t": "On Thanksgiving, Jilles wrote that he was “really really grateful” to work with us during his exchange, and wished us a “hopefully lasting friendship.” Jilles, you go home after this semester, and that’s the one part of all this I don’t love. So, final entry in the ship’s log: lasting friendship. Not hopefully. The Flying Dutchman."}]}, {"label": "Rookie of the Year", "shows": "Envelope: Rookie of the Year", "reader": "Jeda", "paras": [{"t": "Every great rookie gets a trading card, so here’s Kayee’s."}]}, {"label": "Kayee Cheung", "shows": "Portrait: Kayee Cheung", "reader": "Jeda", "paras": [{"t": "Front of the card: Kayee Cheung. Olin engineer, Formula team. Signed October 15th by AJ. Signing bonus: four hundred points, just for joining. She scored for us before she said a word."}, {"t": "Back of the card. First message in the team chat, 12:23 that same night: “I’m not too sure if this is the correct chat for this.” Then: what if the background is an interactive map of Asia, and we zoom into each country. Kayee, it was the correct chat. That’s the show we ran."}, {"t": "Next night, 3 AM: “for Korean restaurants we could ask for banchan.” By Sunday, a Korean restaurant in Natick said yes to sixty banchan."}, {"t": "That weekend she co-wrote the Gonzmart case with AJ. A thousand out of a thousand, best in class. That case is how Richard Gonzmart ended up inviting us to dinner in Tampa, which is where the idea for this trip started. So technically, Kayee, this trip is your fault."}, {"t": "Six days after joining, she was the flight attendant on Flight TOA-060, stamping Len’s passport in every country. It was her first pitch ever, and honestly, it went a lot better than my first one."}, {"t": "Career highlights. AJ fan shirts? “If not I can get trained tmrw.” She got trained, printed them in blue because “there’s like no black ink,” and Len loved them. Then she brought AJ OPPA signs to AJ’s actual Formula design review. Her SolidWorks pitch with AJ got a one-word review from Ryan: “FLAWLESS.”"}, {"t": "Three separate times, she was on the props list with a tea kettle for Michael’s tea pitch, which never happened. Her one question: “The kettle works right?” Kayee, the kettle works. We just never let it."}, {"t": "Scouting report: Kayee doesn’t say much in a meeting. She says “Yeah I’m so down,” and then the thing is just done."}, {"t": "On Thanksgiving she wrote, “I’m so thankful for how welcoming you all have been.” Kayee, we’re the lucky ones. And thank you for making it on this trip. It wouldn’t have been the same without you. Rookie of the Year."}]}, {"label": "The Mayor of Babson", "shows": "Envelope: The Mayor of Babson", "reader": "Ryan", "paras": [{"t": "Our next award goes to a man who, as far as I can tell, has never met a stranger."}]}, {"label": "Omar Flores", "shows": "Portrait: Omar Flores", "reader": "Ryan", "paras": [{"t": "I’ve known Omar since freshman year: RA, 6 AM gym shifts, his own businesses, charity work with kids. Before the class draft, I asked the best presenter I know to tell the class not to pick him, so I could. “Sounds good and i will do so no worries.” When I said I’d planned to pick him before AJ: “id say get AJ first no worries.” That’s Omar. He’ll take the worse seat if it makes the team better."}, {"t": "And here’s his superpower: Omar starts conversations, and they turn into things for the team. Day one of drinks week he biked around Wellesley pitching shops: “Leverage telling them that you are a BABSON STUDENT.” He talked to Needham Nutrition for ninety minutes, and the whole class got loaded teas. When FDU’s deans came to class, he took the Q&A by himself and got us best in class. Even Mike Repole got an Omar question, with exact change: three thirty-five."}, {"t": "Then this trip. Thursday, 2:09 PM, Omar texts: “What if we reach out to Babo Alumni in the Sarasota area for some fundraising?” That became our GoFundMe. He set it up and wrote to alumni he’d never met, every email signed “go Beavers.” That night at 9:12, our first hundred dollars came in. Omar: “It was claude!” Omar, it was you. Now Babson clubs from Naples to Mexico City are sharing it, and we’re at five hundred and five dollars. This fundraiser doesn’t exist without him."}, {"t": "And he never stops moving. Thursday he biked the Mayfair letters to FedEx until his tire gave out. This morning he got us breakfast. This afternoon he emailed more than seventy Sarasota businesses. And on the beach today, he struck up a conversation with a CEO and came back with notes on the Barefoot flyer."}, {"t": "My entire coaching for him all semester fits in one text: “@Omar talk slow.” His reply: “great note!” Omar: talk slow. Never slow down."}, {"t": "In his words: job’s not finished. But tonight you’re off the clock. The Mayor of Babson, and as of this weekend, honorary Mayor of Sarasota: Omar Flores."}]}, {"label": "Captain of Team 10 Airlines", "shows": "Envelope: Captain of Team 10 Airlines", "reader": "Jeda", "paras": [{"t": "On October 19th, AJ wrote a line for Taste of Asia: “We might not be flying you out today, but we’re bringing you into the culture and food of Asia.”"}]}, {"label": "AJ Bulow", "shows": "Portrait: AJ Bulow", "reader": "Jeda", "paras": [{"t": "Six weeks later, AJ flew us out for real. Here’s the flight log."}, {"t": "Wednesday, 11:03 PM: he asks all seven of us for our travel details. 11:11 PM: “type it in or get a phone call from me.” 2:36 AM: he turns down a 55-minute layover, because one delay could strand all seven of us. 3:09 AM: “I like quadruple checked it.” 4:04 AM: “AAA membership go hard.” 4:31 AM: “RENTAL CAR secured!” In the Zipcar to Logan, he handed out the boarding passes, and since we landed he’s driven all seven of us around Sarasota. AJ is the only person on this team whose costume turned into a job."}, {"t": "He comes over from Olin every week, with a schedule he calls “a little cooked,” and he still told the class this is the one he’s most excited for, every single week."}, {"t": "If we need something that doesn’t exist, AJ 3D-prints it: ten lightbulbs for one pitch, the Babson wax seal for the Mayfair letters. If we need someone hard to get, AJ gets them: Len at Olin, a SolidWorks founder. Oh, and he recruited Kayee."}, {"t": "In class he’s played a soldier, a robot, a footballer, a ninja and a K-pop idol with his own fan club. In real life he’s an engineer, a race car driver and a handball champion, and somehow that’s the least believable one. And every time we try to thank him, he hands it right back. “Jeda the real master of the art.” “nah nah everyone did their part.”"}, {"t": "After one of our very first pitches, AJ texted that we were “by far the best group of people I’ve had the pleasure of working with at Babson, by milessss.” In November: “Could not be more lucky to be on this team.” AJ, thank you for booking the flights, and thank you for driving us. We could not be more lucky to have you."}, {"cue": "Captain’s announcement voice."}, {"t": "Ladies and gentlemen, on behalf of Captain AJ and the whole crew: thank you for flying Team 10."}]}, {"label": "Commander of Free Lunch", "shows": "Envelope: Commander of Free Lunch", "reader": "Ryan", "paras": [{"t": "I’m reading this one in Jeda’s own format."}, {"cue": "Read it like a group-chat announcement."}, {"t": "Awards this week! Saturday, Sarasota, the Airbnb living room. Booked till checkout."}]}, {"label": "Jeda Wannasin", "shows": "Portrait: Jeda Wannasin", "reader": "Ryan", "paras": [{"t": "Agenda item one: free food. During drinks week she walked into sixteen storefronts. One of them, Charm, went quiet for a month, then called back offering free food. That call became Taste of Asia. She got sixty dumplings from Formosa. She got a free bowl of broth for herself in the middle of her own pitch. Little Spoon messaged her at midnight offering 180 appetizers. Seven restaurants, over three thousand dollars of food, zero dollars spent, and a perfect score. No one gets free food like Jeda."}, {"t": "Agenda item two: the organizer. On October 23rd I polled the whole team behind her back to make her co-CEO. Her review: “You so sneaky.” Then: “I’ll serve the team well.” Three days later the first “Meetings this week!” went out, with rooms, times and “booked till 6:30.” Since then: sixteen polls, almost every @all in our chat, the shirt sizes, and every point Len forgot. Meanwhile I was texting that organizing is “literally the worst thing about me.” Jeda, you covered the worst thing about me all semester."}, {"t": "Agenda item three: the trip. On November 4th she texted me, “Ask Len to fly us to Tampa to wash dishes for Richard ahaha.” A month later we were planning it, and she texted, “Wait this is Tampa? I could’ve sworn it was Sarasota.” Jeda, you joked us into Florida, and then you made sure we landed in the right city."}, {"t": "Agenda item four: who she is. The first to keep going when a pitch stumbles, and the first to text, when one of us stays up too late, “On behalf of our team, we beg you to rest.”"}, {"t": "Any other business: Jeda, polling the team behind your back was the best sneaky thing I’ve ever done. Meeting adjourned. Commander of Free Lunch: Jeda Wannasin."}]}, {"label": "Chief Claude Officer", "shows": "Envelope: Chief Claude Officer", "reader": "Jeda", "paras": [{"t": "Our last award goes to my co-CEO. And yes, his Claude helped write these awards, including his own. Which brings me to tonight’s game. I read a text from our group chat, and you shout who wrote it: Ryan, or Claude."}]}, {"label": "Ryan Cokerdem-DePriest", "shows": "Portrait: Ryan Cokerdem-DePriest", "reader": "Jeda", "paras": [{"t": "First one, sent this morning at 8:51: “morning team, palm tree emoji… before we hit the dock.”"}, {"cue": "Let the room shout."}, {"t": "Claude. Ryan was asleep until 12:45."}, {"t": "Next: “cn.”"}, {"cue": "Let the room shout."}, {"t": "Ryan. Claude has never said anything in two letters in its life. My reply that day: “At least I know that it’s you texting and not Claude.”"}, {"t": "Next, at 3:21 in the morning: “I simulated the rest of the semester 2,500+ times.”"}, {"cue": "Let the room shout."}, {"t": "Trick question: both. Then he reshuffled our scores four hundred thousand times to prove it wasn’t luck. Eleventh to first in thirty-six days."}, {"t": "Last one: “I think I did very little… The rest has been you guys.”"}, {"cue": "Let the room shout."}, {"t": "Ryan. Claude would have taken the credit."}, {"t": "He has been the hand in the ceiling, Kim K, and the guy who scootered to four Korean restaurants in one day on a low battery. But what he really builds is people. He spent two hundred minutes teaching Michael Claude, and Michael still calls him “the teacher.” In October I told him he was teaching me “how to be such a good leader, teammate, and friend.” In November I told him everyone on this team calls this the best team experience they’ve ever had, “and a large part of it is because of you.”"}, {"t": "On December 2nd, in front of President Spinelli, Len said you don’t need a very smart CEO, you just have to pick an astounding team. Ryan, you picked us. Then you made every one of us better. Chief Claude Officer."}]}, {"label": "The toast", "shows": "Closing: To Team 10", "reader": "Ryan & Jeda", "paras": [{"who": "Jeda", "t": "That’s everyone. Seven people, two schools, twenty-six group chats, and one cardboard boat that still lives in Jilles’s room."}, {"who": "Ryan", "t": "We went from 11th to 1st in thirty-six days and ended up in Sarasota. But honestly, the points were never the best part. The best part was tea at Michael’s, steak night, the 3 AM texts, and every single person here saying “I can do it” before anyone even asked."}, {"who": "Both", "t": "So raise whatever you’re holding. To Team 10."}]}], ROOM = 't10aw-895de69d452e0e84', LAST = BEATS.length - 1;
+const qs = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const para = p => p.cue ? `<p class="cue">[${esc(p.cue)}]</p>` : p.who ? `<p><b>${esc(p.who)}:</b> ${esc(p.t)}</p>` : `<p>${esc(p.t)}</p>`;
+
+$('list').innerHTML = BEATS.map((b, i) => `<section class="beat" id="b${i}">
+  <div class="bh"><b>${esc(b.label)}</b><span class="rd">Read by ${esc(b.reader)}</span><span>Slide ${i + 1}/${BEATS.length} · ${esc(b.shows)}</span></div>
+  ${b.paras.map(para).join('')}
+  ${i < LAST ? `<div class="tap">▸ Tap NEXT <span>→ ${esc(BEATS[i + 1].shows)}</span></div>` : ''}
+</section>`).join('') + '<p class="end">End of the night. To Team 10.</p>';
+
+let screen = null, local = 0, pending = null, relay = 'connecting', lastRx = 0, lastTap = 0, lastHello = 0, es = null;
+let follow = qs.get('follow') === '1';
+try { if (localStorage.getItem('t10aw-follow') === '1') follow = true; } catch (_) {}
+$('follow').checked = follow;
+$('follow').addEventListener('change', e => { follow = e.target.checked; try { localStorage.setItem('t10aw-follow', follow ? '1' : '0'); } catch (_) {} render(); });
+
+function send(o) {
+  o.from = 'remote';
+  fetch('https://ntfy.sh/' + ROOM + '?cache=no', { method: 'POST', body: JSON.stringify(o) })
+    .then(r => { if (!r.ok) throw new Error('Relay said ' + r.status); })
+    .catch(e => { warn((e && e.message) || 'Send failed. Check the signal and tap again.'); });
+}
+function hello() { const t = Date.now(); if (t - lastHello < 4000) return; lastHello = t; send({ t: 'hello' }); }
+function connect() {
+  try { es?.close(); } catch (_) {}
+  relay = 'connecting'; render();
+  try { es = new EventSource('https://ntfy.sh/' + ROOM + '/sse'); } catch (_) { relay = 'bad'; render(); return; }
+  es.onopen = () => { relay = 'ok'; lastRx = Date.now(); hello(); render(); };
+  es.onerror = () => { relay = 'bad'; render(); };
+  es.onmessage = e => {
+    lastRx = Date.now();
+    let m; try { const d = JSON.parse(e.data); if (d.event && d.event !== 'message') return; m = JSON.parse(d.message); } catch (_) { return; }
+    if (!m || m.from !== 'deck' || m.t !== 'at' || !Number.isFinite(m.n)) return;
+    const moved = m.n !== screen;
+    screen = m.n; local = m.n;
+    if (pending && pending.n === m.n) pending = null;
+    warn('');
+    render(moved);
+  };
+  ['keepalive', 'open'].forEach(t => es.addEventListener(t, () => { lastRx = Date.now(); }));
+}
+let warnT = 0;
+function warn(t) { const w = $('warn'); w.textContent = t; w.hidden = !t; }
+function at() { return screen != null ? screen : local; }
+function go(dir) {
+  if (follow) return;
+  const t = Date.now();
+  if (t - lastTap < 350) return; lastTap = t;
+  let target;
+  if (pending && screen !== pending.n && t - pending.sent < 6000 && pending.dir === dir) target = pending.n;   // not confirmed yet: resend, never skip
+  else target = Math.max(0, Math.min(LAST, at() + dir));
+  if (screen != null && target === screen && dir !== 0) { render(); return; }
+  pending = { n: target, dir, sent: t };
+  local = target;
+  send({ t: 'go', n: target, id: Math.random().toString(36).slice(2, 8) });
+  render(true);
+  clearTimeout(warnT);
+  warnT = setTimeout(() => { if (pending && pending.n === target && screen !== target) warn("Screen didn't confirm. Tap again."); }, 2500);
+}
+$('next').addEventListener('click', () => go(1));
+$('back').addEventListener('click', () => go(-1));
+
+function pill(c, t) { return `<span class="pill ${c}">${esc(t)}</span>`; }
+let shown = -1;
+function render(scroll) {
+  const cur = at();
+  let p = relay === 'ok' ? pill('ok', 'Relay connected') : relay === 'connecting' ? pill('', 'Relay connecting…') : pill('bad', 'Relay disconnected · retrying');
+  p += screen != null ? pill('scr', `Screen: slide ${screen + 1}/${BEATS.length}`) : pill('', 'Screen: not heard yet');
+  if (follow) p += pill('', 'Follow only');
+  $('pills').innerHTML = p;
+  document.querySelectorAll('.beat').forEach((el, i) => { el.classList.toggle('cur', i === cur); el.classList.toggle('done', i < cur); });
+  $('next').disabled = follow || cur >= LAST; $('back').disabled = follow || cur <= 0;
+  $('nsm').textContent = follow ? 'Follow only is on' : cur >= LAST ? 'Last slide' : 'Shows: ' + BEATS[cur + 1].shows;
+  if (scroll || shown !== cur) { shown = cur; $('b' + cur)?.scrollIntoView({ block: 'start' }); }
+}
+setInterval(() => { if (relay === 'ok' && Date.now() - lastRx > 120000) connect(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (relay !== 'ok' || Date.now() - lastRx > 60000) connect(); else hello(); } });
+render(true);
+connect();
+})();
+</script>
+</body></html>
