@@ -37,8 +37,9 @@ li{margin-bottom:8px}
 <h1>The <em>Bottleneck.</em></h1>
 <p class="sub"><b>Phone remote + script:</b> <a href="remote/">ryrycd.github.io/t10/johnsonville/remote</a>. 31-second video. Press <b>Play</b> (or Space) as Ryan starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
 <div class="player" id="pl">
-  <video id="v" src="johnsonville.mp4" poster="poster.jpg" preload="auto" playsinline muted controls></video>
+  <video id="v" poster="poster.jpg" preload="auto" playsinline muted controls></video>
 </div>
+<p class="sub" id="ld" style="margin:10px 0 0;font-size:15px">Loading the video…</p>
 <div class="btns">
   <button id="go">▶ Play full screen</button>
   <button class="alt" id="rs">↺ Restart</button>
@@ -50,6 +51,11 @@ li{margin-bottom:8px}
 </main>
 <script>
 const v = document.getElementById('v'), pl = document.getElementById('pl');
+// Download the whole video first, then play it from memory: no buffering pauses mid-pitch.
+(async()=>{const ld=document.getElementById('ld');try{const r=await fetch('johnsonville.mp4');if(!r.ok)throw 0;const n=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(n)ld.textContent='Loading the video… '+Math.round(got/n*100)+'%';}
+  v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));ld.textContent='✓ Video loaded. Ready to play.';}
+ catch(e){v.src='johnsonville.mp4';ld.textContent='Streaming the video.';}})();
 function full(){ const r = pl.requestFullscreen || pl.webkitRequestFullscreen; if (r && !document.fullscreenElement) r.call(pl); }
 function restart(){ v.pause(); v.currentTime = 0; }
 document.getElementById('go').onclick = () => { full(); v.currentTime = 0; v.play(); };
