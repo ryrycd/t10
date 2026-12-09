@@ -75,7 +75,7 @@ summary::after{content:" \25BE";color:var(--dim)}
 details[open] summary::after{content:" \25B4"}
 .hint{font-size:13px;color:var(--dim);margin:0 0 8px}
 body.follow .hint{display:none}
-#list{position:relative;max-height:60vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#list{position:relative;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 body:not(.follow) .row{cursor:pointer}
@@ -83,6 +83,10 @@ body:not(.follow) .row{cursor:pointer}
 .rw{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gl)}
 .rw em{font-style:normal;color:var(--gold);margin-left:6px}
 .rc{font-size:16px;font-weight:700;line-height:1.3;margin-top:1px}
+.rt{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--gold, #f4b73f);margin-top:2px}
+.rl{font-size:17px;line-height:1.4;margin-top:6px}
+.rl b{font-weight:800}
+.rl.rd{font-style:italic;font-size:14.5px;opacity:.8}
 .rs{font-size:12.5px;color:var(--dim);margin-top:2px;line-height:1.3}
 .row.past .rc{color:var(--mute);font-weight:600}
 .row.on{background:rgba(245,179,36,.13);box-shadow:inset 4px 0 0 var(--gold)}
@@ -168,7 +172,7 @@ body.ctlr .card .meta .who.me,.nwho.me{color:var(--gold)}
   <section class="card" id="card"></section>
   <section class="nextp" id="nextp" hidden></section>
 
-  <details id="all">
+  <details id="all" open>
     <summary>Whole script</summary>
     <p class="hint">Tap a row to jump the screen to that beat.</p>
     <div id="list"></div>
@@ -479,7 +483,9 @@ body.ctlr .card .meta .who.me,.nwho.me{color:var(--gold)}
   list.innerHTML = S.map(function (b, i) {
     return '<div class="row" data-i="' + i + '"><div class="rn">' + i + '</div><div>'
       + '<div class="rw">' + esc(b.who) + (b.video ? '<em>video</em>' : '') + (b.end ? '<em>last</em>' : '') + '</div>'
-      + '<div class="rc">' + esc(b.cue) + '</div><div class="rs">' + esc(b.shows) + '</div></div></div>';
+      + '<div class="rt">Tap on: “' + esc(b.cue) + '”</div>'
+      + (b.say || []).map(function (l) { return '<div class="rl' + (l[2] ? ' rd' : '') + '">' + (l[2] ? '' : '<b>' + esc(l[0]) + ':</b> ') + esc(l[1]) + '</div>'; }).join('')
+      + '<div class="rs">On screen: ' + esc(b.shows) + '</div></div></div>';
   }).join('');
   list.addEventListener('click', function (e) {
     var r = e.target.closest ? e.target.closest('.row') : null;
