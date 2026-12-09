@@ -38,7 +38,7 @@ li{margin-bottom:8px}
 <p class="sub"><b>Phone remote + script:</b> <a href="remote/">ryrycd.github.io/t10/glp1/remote</a>. 41-second silent video. Press <b>Play</b> (or Space) as the first speaker starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
 
 <div class="player" id="pl">
-  <video id="v" src="glp1-redo.mp4" poster="poster.jpg" preload="auto" playsinline controls></video>
+  <video id="v" src="glp1-redo.mp4" poster="poster.jpg" preload="auto" playsinline muted controls></video>
 </div>
 <div class="btns">
   <button id="go">▶ Play full screen</button>
@@ -102,7 +102,7 @@ addEventListener('keydown', e => {
 </script>
 <script>
 // phone remote: ryrycd.github.io/t10/glp1/remote (shared t10 relay)
-(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE='glp1',v=document.getElementById('v');
+(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE=(new URLSearchParams(location.search).get('remote')||'glp1').toLowerCase().replace(/[^a-z0-9-]/g,''),v=document.getElementById('v');
  let last=-1,blk=document.createElement('div');blk.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483000;display:none';document.body.appendChild(blk);
  async function poll(){try{const x=await (await fetch(R+CODE,{cache:'no-store'})).json();
    if(last<0)last=x.seq;else if(x.seq!==last){last=x.seq;

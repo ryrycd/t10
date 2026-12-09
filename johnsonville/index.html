@@ -37,7 +37,7 @@ li{margin-bottom:8px}
 <h1>The <em>Bottleneck.</em></h1>
 <p class="sub"><b>Phone remote + script:</b> <a href="remote/">ryrycd.github.io/t10/johnsonville/remote</a>. 31-second video. Press <b>Play</b> (or Space) as Ryan starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
 <div class="player" id="pl">
-  <video id="v" src="johnsonville.mp4" poster="poster.jpg" preload="auto" playsinline controls></video>
+  <video id="v" src="johnsonville.mp4" poster="poster.jpg" preload="auto" playsinline muted controls></video>
 </div>
 <div class="btns">
   <button id="go">▶ Play full screen</button>
@@ -64,7 +64,7 @@ addEventListener('keydown', e => {
 </script>
 <script>
 // phone remote: ryrycd.github.io/t10/johnsonville/remote (shared t10 relay)
-(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE='johnsonville',v=document.getElementById('v');
+(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE=(new URLSearchParams(location.search).get('remote')||'johnsonville').toLowerCase().replace(/[^a-z0-9-]/g,''),v=document.getElementById('v');
  let last=-1,blk=document.createElement('div');blk.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483000;display:none';document.body.appendChild(blk);
  async function poll(){try{const x=await (await fetch(R+CODE,{cache:'no-store'})).json();
    if(last<0)last=x.seq;else if(x.seq!==last){last=x.seq;

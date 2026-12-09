@@ -31,25 +31,27 @@ button:active{transform:scale(.98);filter:brightness(1.1)}
 <div class="mini"><button id="restart">↺ Start</button><button id="blk">■ Black</button></div>
 </div>
 <script>
-const CODE='glp1', R='https://t10-remote.ryrycdryrycd.workers.dev/r/', DUR=41;
+const CODE=(new URLSearchParams(location.search).get('code')||'glp1').toLowerCase().replace(/[^a-z0-9-]/g,''), R='https://t10-remote.ryrycdryrycd.workers.dev/r/', DUR=41;
 const L=[[-1, "", "Get ready: the first speaker starts, then tap PLAY. Split: A to 0:15, B the five ventures, C the 90 days and the close."], [0, "", "\"One in eight American adults has taken a GLP-1.\""], [3, "", "\"Everyone talks about the weight loss. We noticed something bigger:\""], [7, "", "\"These drugs turn down cravings. For food. For drinking. Maybe even for gambling.\""], [11, "", "\"So we're building for the customer who stopped craving. Five ventures:\""], [15, "", "\"One: half-size menus for restaurants.\""], [17, "", "\"Two: zero-proof drinks.\" <i>(Hold up a non-alcoholic Corona)</i>"], [19, "", "\"Three: Bet Brake, an app that tracks betting urges <i>[so we can test the gambling link]</i>.\""], [22, "", "\"Four: protein and strength, because up to 40% of the weight lost can be muscle.\""], [25, "", "\"Five: an off-ramp, because two-thirds of the weight comes back after people stop.\""], [29, "", "\"Our 90 days. Day 30: fifty interviews with GLP-1 users.\""], [31, "", "\"Day 60: we test a half-size menu and zero-proof drinks at a partner restaurant.\""], [34, "", "\"Day 90: a 25-person pilot, all for under five thousand dollars.\""], [37, "", "\"Team 10: built for life after cravings.\""]];
 const $=id=>document.getElementById(id);
 $('lines').innerHTML=L.map((x,i)=>'<div class="l" id="l'+i+'"><b>'+(x[0]<0?'':'0:'+String(Math.floor(x[0])).padStart(2,'0'))+'</b>'+(x[1]?'<span class="w">'+x[1]+'</span>':'')+x[2]+'</div>').join('');
-let playing=false,t=0,seen=0,lastCur=-1;
+let playing=false,t=0,seen=0,lastCur=-1,lastSeq=-1,rt=0,rAt=0;
+// smooth clock: last reported time plus the time since it arrived (+0.5 s for the relay delay), capped at the length
+setInterval(()=>{if(Date.now()-seen<5000){t=playing?Math.min(DUR,rt+(Date.now()-rAt)/1000+0.5):rt;draw()}},200);
 function draw(){let cur=0;L.forEach((x,i)=>{if(x[0]>=0&&t>=x[0]&&(playing||t>0))cur=i});
   if(cur!==lastCur){L.forEach((_,i)=>$('l'+i).classList.toggle('now',i===cur));const e=$('l'+cur);if(e)e.scrollIntoView({block:'center',behavior:'smooth'});lastCur=cur}
   $('play').textContent=playing?'❚❚ PAUSE':(t>=DUR-0.3?'▶ PLAY AGAIN':t>0?'▶ RESUME':'▶ PLAY');$('play').classList.toggle('pausing',playing);
   $('pos').textContent='GLP-1 · '+(playing?'Playing ':t>0?'Paused ':'Ready ')+(t>0?'0:'+String(Math.floor(t)).padStart(2,'0'):'')}
 async function poll(){try{const v=await (await fetch(R+CODE+'-st',{cache:'no-store'})).json();
-  if(v.t&&Date.now()-v.t<5000){seen=Date.now();playing=v.cmd==='playing';t=(v.i||0)/10;draw()}
+  if(v.t&&Date.now()-v.t<5000){seen=Date.now();if(v.seq!==lastSeq){lastSeq=v.seq;playing=v.cmd==='playing';rt=(v.i||0)/10;rAt=Date.now()}}
   if(Date.now()-seen<5000){if(!$('st').dataset.busy){$('st').textContent='✓ Screen connected';$('st').className='st ok'}}
   else if(!$('st').dataset.busy){$('st').textContent='Open the screen page on the laptop';$('st').className='st bad'}}catch(e){}
   setTimeout(poll,400)}
 async function send(cmd){const st=$('st');st.dataset.busy=1;st.textContent='Sending…';st.className='st';if(navigator.vibrate)navigator.vibrate(12);
   try{const r=await fetch(R+CODE,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:0,cmd})});if(!r.ok)throw 0;st.textContent='✓ Sent';st.className='st ok'}
   catch(e){st.textContent='⚠ Not sent: tap again';st.className='st bad'}setTimeout(()=>{delete st.dataset.busy},900)}
-$('play').onclick=()=>{const c=playing?'pause':'play';playing=!playing;draw();send(c)};
-$('restart').onclick=()=>{playing=false;t=0;draw();send('restart')};
+$('play').onclick=()=>{const c=playing?'pause':'play';playing=!playing;rt=t;rAt=Date.now();seen=Date.now();draw();send(c)};
+$('restart').onclick=()=>{playing=false;t=0;rt=0;rAt=Date.now();draw();send('restart')};
 $('blk').onclick=()=>send('black');
 draw();poll();
 </script></body></html>

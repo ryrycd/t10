@@ -28,7 +28,7 @@ img.layer.drift{animation:drift 40s ease-in-out infinite alternate}
 <script src="player.js"></script>
 <script>
 // phone remote: ryrycd.github.io/t10/final/remote (shared t10 relay). Commands carry the cue number (1-21).
-(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE='final';let last=-1;
+(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE=(new URLSearchParams(location.search).get('remote')||'final').toLowerCase().replace(/[^a-z0-9-]/g,'');let last=-1;
  const F=()=>window.__film, black=document.getElementById('black');
  async function poll(){try{const x=await (await fetch(R+CODE,{cache:'no-store'})).json();const f=F();
    if(last<0)last=x.seq;else if(x.seq!==last&&f){last=x.seq;
