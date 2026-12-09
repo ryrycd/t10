@@ -1,82 +1,69 @@
-<!doctype html>
-<html lang="en">
-<head><script src="/t10/gate.js?v=2"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team 10 · AI Investment Challenge</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="/t10/gate.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team 10 · AI Case</title>
+<meta name="robots" content="noindex">
 <style>
-  html, body { margin: 0; height: 100%; background: #111215; overflow: hidden; cursor: none; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #111215; }
-  #black { position: absolute; inset: 0; background: #000; display: none; }
-  #black.on { display: block; }
-  #hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); color: #8B9099; font-size: 15px; background: rgba(26,28,32,.92);
-    padding: 10px 16px; border-radius: 999px; transition: opacity .4s; white-space: nowrap; }
-  #hint b { color: #ECEEF1; }
-  #hint.off { opacity: 0; }
-  #cap { position: absolute; left: 0; right: 0; bottom: 4vh; text-align: center; display: none; pointer-events: none; }
-  #cap.on { display: block; }
-  #cap span { display: inline-block; max-width: 80vw; background: rgba(0,0,0,.72); color: #fff; font-size: 2.6vh; line-height: 1.35; padding: .5em .9em; border-radius: .5em; }
-  #cap em { font-style: normal; color: #7FD1AE; font-weight: 700; margin-right: .5em; }
-  #dot { position: absolute; right: 14px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: #E0533C; opacity: .0; transition: opacity .4s; }
-  body.ui #dot { opacity: .9; } #dot.on { background: #5DBB8A; }
-</style>
-</head>
-<body>
-<video id="v" src="film.mp4" preload="auto" playsinline muted></video>
-<div id="black"></div>
-<div id="cap"><span></span></div>
-<div id="dot"></div>
-<div id="hint"><b>F</b> full screen · <b>Space</b> play / pause · <b>R</b> back to start · <b>B</b> black · or use the phone remote</div>
-<script src="/t10/ai/script.js"></script>
+:root{--bg:#F4EFE7;--ink:#15171C;--mute:#6E6A63;--line:#D9D1C4;--hot:#E04E2B;--cool:#11866F;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:36px 24px 80px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:46px;font-weight:900;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.05}
+h1 em{font-style:normal;color:var(--cool)}
+.sub{color:var(--mute);font-size:17px;margin:0 0 22px;line-height:1.5}
+.sub b{color:var(--ink)}
+.player{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(40,30,10,.12)}
+video{display:block;width:100%;height:auto;background:var(--bg)}
+.player:fullscreen video{height:100vh;object-fit:contain}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
+button,.btn{font:700 16px/1 inherit;font-family:inherit;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none}
+button.alt,.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+h2{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:40px 0 10px}
+.angle{background:var(--card);border-radius:16px;padding:18px 22px;line-height:1.55;font-size:17px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:17px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #EEE8DE;vertical-align:top;line-height:1.45}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:#FBF8F3}
+td.t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--cool);white-space:nowrap;width:70px}
+td.s{color:var(--mute);width:30%}
+td.say{font-weight:600}
+td.say i{font-style:normal;font-weight:500;color:var(--mute)}
+td.say .prop{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hot)}
+ul{line-height:1.6;font-size:17px;padding-left:22px}
+li{margin-bottom:8px}
+.foot{color:var(--mute);font-size:14px;margin-top:36px}
+@media (max-width:700px){h1{font-size:32px}td.s{display:none}table{font-size:15px}}
+.load{color:var(--mute);font-size:15px;margin:10px 0 0}
+.player:fullscreen video{height:100vh;object-fit:contain;background:#000}
+</style></head><body><main>
+<p class="sub" style="margin:0 0 18px"><a href="../">← All Team 10 pitches</a></p>
+<div class="kick">Team 10 · EPS 1210 · AI Investment Challenge · Dec 9</div>
+<h1>Everyone uses AI. <em>We used a pen.</em></h1>
+<p class="sub">36-second silent video. Press <b>Play</b> (or Space) as Jeda starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
+<div class="player" id="pl">
+  <video id="v" poster="poster.jpg" preload="auto" playsinline muted controls></video>
+</div>
+<p class="load" id="ld">Loading the video…</p>
+<div class="btns">
+  <button id="go">▶ Play full screen</button>
+  <button class="alt" id="rs">↺ Restart</button>
+  <a class="btn alt" href="ai-film.mp4" download>Download video</a>
+</div>
+<h2>Script</h2>
+<p class="sub">Times are where each line falls in the video. Speaking ends at about 0:34; the video holds on “we used a pen.” until 0:36.</p>
+<table><tr><th>Time</th><th>Say</th></tr><tr><td class="t">0:00</td><td class="say"><b>JEDA</b> “Professor Green, everybody here has the same AI. So every inbox is drowning in AI emails, AI texts, AI messages.”</td></tr><tr><td class="t">0:08</td><td class="say"><b>AJ</b> “For Mayfair, a family office, we used AI to find people who just got rich, like early OpenAI employees, and where they live.”</td></tr><tr><td class="t">0:16</td><td class="say"><b>RYAN</b> “Then we did what AI can’t. We wrote to them.” <span class="prop">Jeda puts the sealed letter in Len’s hands</span> “By hand.”</td></tr><tr><td class="t">0:22</td><td class="say"><b>AJ</b> “We sent twenty-five letters to people with a net worth of over $100 million. Three texted us back the same day.”</td></tr><tr><td class="t">0:30</td><td class="say"><b>RYAN</b> “Everyone uses AI.” <span class="prop">All three hold up a pen</span> “But to stand out, we used a pen.”</td></tr></table>
+<p class="foot">Team 10 · Babson EPS 1210 · Professor Len Green</p>
+</main>
 <script>
-const v = document.getElementById('v'), black = document.getElementById('black'), hint = document.getElementById('hint'), cap = document.getElementById('cap');
-const q = new URLSearchParams(location.search);
-let captions = q.has('captions');
-cap.classList.toggle('on', captions);
-function line(t) { return (window.SCRIPT || []).find(l => t >= l.t0 - .05 && t < l.t1 + .05); }
-function showCap() { if (!captions) return; const l = line(v.currentTime); cap.querySelector('span').innerHTML = l ? `<em>${l.who}</em>${l.text}` : ''; cap.querySelector('span').style.display = l ? '' : 'none'; }
-// commands (keyboard and phone)
-function cmd(c, arg) {
-  if (c === 'toggle') { if (v.paused || v.ended) { if (v.ended) v.currentTime = 0; v.play(); } else v.pause(); }
-  else if (c === 'play') { if (v.ended) v.currentTime = 0; v.play(); }
-  else if (c === 'pause') v.pause();
-  else if (c === 'restart') { v.pause(); v.currentTime = 0; black.classList.remove('on'); }
-  else if (c === 'nudge') v.currentTime = Math.max(0, Math.min(v.duration || 36, v.currentTime + (+arg || 0)));
-  else if (c === 'seek') { v.currentTime = +arg || 0; }
-  else if (c === 'black') black.classList.toggle('on');
-  else if (c === 'captions') { captions = !captions; cap.classList.toggle('on', captions); }
-  hint.classList.add('off'); status(); showCap();
-}
-addEventListener('keydown', e => {
-  const k = e.key.toLowerCase();
-  if (k === ' ' || k === 'enter' || k === 'pagedown' || k === 'arrowdown') { e.preventDefault(); cmd('toggle'); }
-  else if (k === 'r' || k === 'home') cmd('restart');
-  else if (k === 'b' || k === '.') cmd('black');
-  else if (k === 'c') cmd('captions');
-  else if (k === 'arrowleft') cmd('nudge', -0.5);
-  else if (k === 'arrowright') cmd('nudge', 0.5);
-  else if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
-});
-document.addEventListener('dblclick', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
-let uiT; addEventListener('mousemove', () => { document.body.classList.add('ui'); document.body.style.cursor = 'default'; clearTimeout(uiT);
-  uiT = setTimeout(() => { document.body.classList.remove('ui'); document.body.style.cursor = 'none'; }, 1500); });
-setTimeout(() => hint.classList.add('off'), 9000);
-// phone link
-const key = location.pathname.split('/').filter(Boolean)[0];
-let ws = null;
-function status() { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'status', t: v.currentTime, dur: v.duration || 36, playing: !v.paused && !v.ended, ended: v.ended, black: black.classList.contains('on'), captions, at: Date.now() })); }
-function connect() {
-  if (location.protocol === 'file:') return;
-  ws = new WebSocket('wss://team10-ai-pitch.ryrycdryrycd.workers.dev/v1d6f82p3bqx36/ws?role=player');
-  ws.onopen = () => { document.getElementById('dot').classList.add('on'); status(); };
-  ws.onclose = () => { document.getElementById('dot').classList.remove('on'); setTimeout(connect, 1200); };
-  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (_) { return; } if (m.type === 'cmd') cmd(m.cmd, m.arg); };
-}
-['play', 'pause', 'seeked', 'ended'].forEach(ev => v.addEventListener(ev, status));
-setInterval(status, 500);
-setInterval(() => { showCap(); if (ws && ws.readyState === 1) ws.send('ping'); }, 100);
-v.addEventListener('loadeddata', () => { v.currentTime = 0; });
-connect();
-</script>
-</body>
-</html>
+const v=document.getElementById('v'), pl=document.getElementById('pl'), ld=document.getElementById('ld');
+// Download the whole video first, then play it from memory: no buffering pauses mid-pitch.
+(async()=>{try{const r=await fetch('ai-film.mp4');const n=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(n)ld.textContent='Loading the video… '+Math.round(got/n*100)+'%';}
+  v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));ld.textContent='✓ Video loaded. Ready to play.';}
+ catch(e){v.src='ai-film.mp4';ld.textContent='Streaming the video.';}})();
+function full(){const r=pl.requestFullscreen||pl.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(pl);}
+function restart(){v.pause();v.currentTime=0;}
+document.getElementById('go').onclick=()=>{full();v.currentTime=0;v.play();};
+document.getElementById('rs').onclick=restart;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
+  if(k===' '||k==='arrowright'||k==='pagedown'){e.preventDefault();v.paused?v.play():v.pause();}
+  else if(k==='f')full();else if(k==='r')restart();});
+</script></body></html>
