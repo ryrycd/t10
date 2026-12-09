@@ -43,7 +43,7 @@ function draw(){let cur=0;L.forEach((x,i)=>{if(x[0]>=0&&t>=x[0]&&(playing||t>0))
   $('play').textContent=playing?'❚❚ PAUSE':(t>=DUR-0.3?'▶ PLAY AGAIN':t>0?'▶ RESUME':'▶ PLAY');$('play').classList.toggle('pausing',playing);
   $('pos').textContent='GLP-1 · '+(playing?'Playing ':t>0?'Paused ':'Ready ')+(t>0?'0:'+String(Math.floor(t)).padStart(2,'0'):'')}
 async function poll(){try{const v=await (await fetch(R+CODE+'-st',{cache:'no-store'})).json();
-  if(v.t&&Date.now()-v.t<5000){seen=Date.now();if(v.seq!==lastSeq){lastSeq=v.seq;playing=v.cmd==='playing';rt=(v.i||0)/10;rAt=Date.now()}}
+  if(v.t&&Date.now()-v.t<5000){seen=Date.now();if(v.seq!==lastSeq){lastSeq=v.seq;const p=String(v.cmd||'').split(':');playing=p[0]==='playing';rt=(+p[1]||0)/10;rAt=Date.now()}}
   if(Date.now()-seen<5000){if(!$('st').dataset.busy){$('st').textContent='✓ Screen connected';$('st').className='st ok'}}
   else if(!$('st').dataset.busy){$('st').textContent='Open the screen page on the laptop';$('st').className='st bad'}}catch(e){}
   setTimeout(poll,400)}

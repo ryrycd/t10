@@ -42,15 +42,15 @@ function draw(){if(cur===shown)return;shown=cur;
   const n=C[cur];$('nl').innerHTML=n?'Next: <b>cue '+n[0]+' · '+n[1]+'</b> on '+n[2]:'End of show';
   $('next').textContent=n?'NEXT ▶ cue '+n[0]:'END';}
 async function poll(){try{const v=await (await fetch(R+CODE+'-st',{cache:'no-store'})).json();
-  if(v.t&&Date.now()-v.t<6000){seen=Date.now();if(Date.now()-lastLocal>2500){cur=Math.max(0,v.i|0);draw()}}
+  if(v.t&&Date.now()-v.t<6000){seen=Date.now();if(!lastLocal){const n=parseInt(String(v.cmd||'').split(':')[1],10);if(n>=0&&n<=21){cur=n;draw()}}}
   const st=$('st');if(!st.dataset.busy){if(Date.now()-seen<6000){st.textContent='✓ Screen connected';st.className='st ok'}else{st.textContent='Open /t10/final on the laptop';st.className='st bad'}}}catch(e){}
   setTimeout(poll,500)}
 async function send(cmd,i){const st=$('st');st.dataset.busy=1;st.textContent='Sending…';st.className='st';if(navigator.vibrate)navigator.vibrate(15);
-  try{const r=await fetch(R+CODE,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:i||0,cmd})});if(!r.ok)throw 0;st.textContent='✓ Sent';st.className='st ok'}
+  try{const r=await fetch(R+CODE,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:0,cmd:i!=null?cmd+':'+i:cmd})});if(!r.ok)throw 0;st.textContent='✓ Sent';st.className='st ok'}
   catch(e){st.textContent='⚠ Not sent: tap again';st.className='st bad'}setTimeout(()=>{delete st.dataset.busy},900)}
 $('next').onclick=()=>{if(cur>=21)return;cur++;lastLocal=Date.now();draw();send('next',cur)};
 $('back').onclick=()=>{if(cur<=1)return;cur--;lastLocal=Date.now();draw();send('back',cur)};
-$('replay').onclick=()=>send('replay',cur);$('blk').onclick=()=>send('black');
+$('replay').onclick=()=>send('replay');$('blk').onclick=()=>send('black');
 document.querySelectorAll('.sec').forEach(s=>s.addEventListener('dblclick',()=>{const n=+s.id.slice(1);if(n>=1&&confirm('Jump the screen to cue '+n+'?')){cur=n;lastLocal=Date.now();draw();send('go',n)}}));
 draw();poll();
 </script></body></html>

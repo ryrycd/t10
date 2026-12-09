@@ -74,7 +74,7 @@ addEventListener('keydown', e => {
      else if(x.cmd==='black')blk.style.display=blk.style.display==='none'?'block':'none';
      else if(x.cmd==='full'){const p=document.getElementById('pl')||v;const r=p.requestFullscreen||p.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(p).catch(()=>{})}}}catch(e){}
    setTimeout(poll,300)}
- let lastSt='';async function st(){const s=JSON.stringify({i:Math.round(v.currentTime*10),cmd:v.paused?'paused':'playing'});
+ let lastSt='';async function st(){const s=JSON.stringify({i:0,cmd:(v.paused?'paused:':'playing:')+Math.round(v.currentTime*10)});
    try{await fetch(R+CODE+'-st',{method:'POST',headers:{'content-type':'application/json'},body:s})}catch(e){}setTimeout(st,v.paused?1500:700)}
  setTimeout(poll,400);st();})();
 </script>
