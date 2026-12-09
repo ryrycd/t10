@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="/t10/gate.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team 10 · GLP-1 redo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F4EFE7;--ink:#15171C;--mute:#6E6A63;--line:#D9D1C4;--hot:#E04E2B;--cool:#11866F;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:36px 24px 80px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:46px;font-weight:900;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.05}
+h1 em{font-style:normal;color:var(--cool)}
+.sub{color:var(--mute);font-size:17px;margin:0 0 22px;line-height:1.5}
+.sub b{color:var(--ink)}
+.player{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(40,30,10,.12)}
+video{display:block;width:100%;height:auto;background:var(--bg)}
+.player:fullscreen video{height:100vh;object-fit:contain}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
+button,.btn{font:700 16px/1 inherit;font-family:inherit;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none}
+button.alt,.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+h2{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:40px 0 10px}
+.angle{background:var(--card);border-radius:16px;padding:18px 22px;line-height:1.55;font-size:17px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:17px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #EEE8DE;vertical-align:top;line-height:1.45}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:#FBF8F3}
+td.t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--cool);white-space:nowrap;width:70px}
+td.s{color:var(--mute);width:30%}
+td.say{font-weight:600}
+td.say i{font-style:normal;font-weight:500;color:var(--mute)}
+td.say .prop{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hot)}
+ul{line-height:1.6;font-size:17px;padding-left:22px}
+li{margin-bottom:8px}
+.foot{color:var(--mute);font-size:14px;margin-top:36px}
+@media (max-width:700px){h1{font-size:32px}td.s{display:none}table{font-size:15px}}
+</style></head><body><main>
+<p class="sub" style="margin:0 0 18px"><a href="../">← All Team 10 pitches</a></p>
+<div class="kick">Team 10 · EPS 1210 · Case redo · Dec 9</div>
+<h1>GLP-1s turn down <em>cravings.</em></h1>
+<p class="sub">41-second silent video. Press <b>Play</b> (or Space) as the first speaker starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
+
+<div class="player" id="pl">
+  <video id="v" src="glp1-redo.mp4" poster="poster.jpg" preload="auto" playsinline controls></video>
+</div>
+<div class="btns">
+  <button id="go">▶ Play full screen</button>
+  <button class="alt" id="rs">↺ Restart</button>
+  <a class="btn alt" href="glp1-redo.mp4" download>Download video</a>
+</div>
+
+<h2>The angle</h2>
+<div class="angle">Our first version (Oct 28) had good data but no original angle. The new one: GLP-1s don't just cut weight, they <b>turn down cravings</b>, for food, for drinking, and maybe for gambling. So we build five ventures for <b>the customer who stopped craving</b>, and test them in 90 days for under $5,000.</div>
+
+<h2>Script</h2>
+<p class="sub">Times are when each picture appears. If you fall behind, skip the part in [brackets]. Split: A to 0:15, B the five ventures, C the 90 days and the close.</p>
+<table>
+<tr><th>Time</th><th>On screen</th><th>Say</th></tr>
+<tr><td class="t">0:00</td><td class="s">1 in 8, one person turns green</td><td class="say">"One in eight American adults has taken a GLP-1."</td></tr>
+<tr><td class="t">0:03</td><td class="s">"weight loss" gets crossed out</td><td class="say">"Everyone talks about the weight loss. We noticed something bigger:"</td></tr>
+<tr><td class="t">0:07</td><td class="s">Cravings dial drops from HIGH to LOW</td><td class="say">"These drugs turn down cravings. For food. For drinking. Maybe even for gambling."</td></tr>
+<tr><td class="t">0:11</td><td class="s">"We build for the customer who stopped craving."</td><td class="say">"So we're building for the customer who stopped craving. Five ventures:"</td></tr>
+<tr><td class="t">0:15</td><td class="s">1 · Half-Size Menus</td><td class="say">"One: half-size menus for restaurants."</td></tr>
+<tr><td class="t">0:17</td><td class="s">2 · Zero-Proof Drinks</td><td class="say">"Two: zero-proof drinks."<br><span class="prop">Hold up a non-alcoholic Corona</span></td></tr>
+<tr><td class="t">0:19</td><td class="s">3 · Bet Brake</td><td class="say">"Three: Bet Brake, an app that tracks betting urges <i>[so we can test the gambling link]</i>."</td></tr>
+<tr><td class="t">0:22</td><td class="s">4 · Muscle Keeper</td><td class="say">"Four: protein and strength, because up to 40% of the weight lost can be muscle."</td></tr>
+<tr><td class="t">0:25</td><td class="s">5 · Off-Ramp</td><td class="say">"Five: an off-ramp, because two-thirds of the weight comes back after people stop."</td></tr>
+<tr><td class="t">0:29</td><td class="s">90-day timeline · Day 30</td><td class="say">"Our 90 days. Day 30: fifty interviews with GLP-1 users."</td></tr>
+<tr><td class="t">0:31</td><td class="s">Day 60</td><td class="say">"Day 60: we test a half-size menu and zero-proof drinks at a partner restaurant."</td></tr>
+<tr><td class="t">0:34</td><td class="s">Day 90</td><td class="say">"Day 90: a 25-person pilot, all for under five thousand dollars."</td></tr>
+<tr><td class="t">0:37</td><td class="s">Built for life after cravings · Team 10</td><td class="say">"Team 10: built for life after cravings."</td></tr>
+</table>
+
+<h2>If Len asks</h2>
+<ul>
+<li><b>"Where's the proof GLP-1s cut cravings?"</b> For alcohol there's a randomized trial: semaglutide reduced heavy drinking (Hendershot et al., <i>JAMA Psychiatry</i>, 2025). For food, it's the main way the drug works. For gambling, there are only case reports so far, which is why Bet Brake is something we test first, not something we claim.</li>
+<li><b>"Which idea wins?"</b> The Day 60 restaurant test and the Day 90 pre-orders decide it. Our bet is half-size menus plus zero-proof drinks, because one restaurant can test both cheaply.</li>
+<li><b>"Why restaurants?"</b> Households with a GLP-1 user spend about 5% less on groceries within six months (Cornell / Numerator study, 2025). Restaurants lose that money too, and a half-size menu wins it back.</li>
+<li><b>"What does $5,000 buy?"</b> A landing page, printed menu inserts and a small stock of drinks for the restaurant test, plus protein and coaching for the 25-person pilot.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>1 in 8 (12%) of U.S. adults have taken a GLP-1: KFF Health Tracking Poll, May 2024.</li>
+<li>About 5% less spent on groceries within 6 months: Cornell / Numerator study, 2025.</li>
+<li>Less heavy drinking: Hendershot et al., <i>JAMA Psychiatry</i>, 2025.</li>
+<li>Up to about 40% of the weight lost is lean mass: STEP 1 trial, DXA sub-study.</li>
+<li>Two-thirds of the lost weight returns within a year of stopping: STEP 1 extension (Wilding et al., 2022).</li>
+</ul>
+<p class="foot">Team 10 · Babson EPS 1210 · Professor Len Green</p>
+</main>
+<script>
+const v = document.getElementById('v'), pl = document.getElementById('pl');
+function full(){ const r = pl.requestFullscreen || pl.webkitRequestFullscreen; if (r && !document.fullscreenElement) r.call(pl); }
+function restart(){ v.pause(); v.currentTime = 0; }
+document.getElementById('go').onclick = () => { full(); v.currentTime = 0; v.play(); };
+document.getElementById('rs').onclick = restart;
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'arrowright' || k === 'pagedown') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === 'f') full();
+  else if (k === 'r') restart();
+});
+</script></body></html>
