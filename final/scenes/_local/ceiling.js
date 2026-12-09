@@ -1,4 +1,4 @@
-﻿// scenes/_local/ceiling.js: the real-photo opening (S1 + S2). The plate is OUR photo of Olin 120 on pitch day (Ryan up in the ceiling hatch),
+// scenes/_local/ceiling.js: the real-photo opening (S1 + S2). The plate is OUR photo of Olin 120 on pitch day (Ryan up in the ceiling hatch),
 // graded once at load into baked canvases (warm / cool bullet-time / defocused), plus envelopes (the letters that go back in the ceiling)
 // that tumble in fake 3D with depth of field (pre-blurred sprites), dust in the light and film grain. Pure functions of t (seeded only).
 import { W, H, bake, img, loadImg, clamp, lerp, rngf } from './paper.js';
@@ -10,7 +10,8 @@ export const HATCH = [1397, 677];                                          // th
 // Dec 9 v3 (Jeda): NO cowboy hat. The cut-out has the back of his head painted in, the plate's hatch + ceiling rebuilt behind the brim.
 export const EMPTY = 'assets/photos/P06_ceiling/ceiling-plate-empty-2560-v2.jpg', FALLER = 'assets/photos/P06_ceiling/ceiling-faller-cut-nohat.png';
 export const FALLER_AT = [1044, 662], PIVOT = [1270, 1480];
-export const loadPlate = () => Promise.all([loadImg(EMPTY, 2600), loadImg(FALLER, 1000)]);
+export const FACE = 'assets/faces/ryan.png';   // Dec 9 (Ryan): his face on the figure up the ladder
+export const loadPlate = () => Promise.all([loadImg(EMPTY, 2600), loadImg(FALLER, 1000), loadImg(FACE, 600).catch(() => null)]);
 
 function vignette(g, w, h, a) {
   const r = g.createRadialGradient(w / 2, h * 0.46, h * 0.25, w / 2, h / 2, w * 0.62);
@@ -39,7 +40,9 @@ export function plate(kind) {
 const FL = {};
 export function faller(kind) {                       // the cut-out person, graded exactly like the plate
   if (FL[kind]) return FL[kind]; const im = img(FALLER); if (!im || !im.width) return null;
-  FL[kind] = bake(im.width, im.height, g => { g.filter = GRADE[kind]; g.drawImage(im, 0, 0); g.filter = 'none'; });
+  FL[kind] = bake(im.width, im.height, g => { g.filter = GRADE[kind]; g.drawImage(im, 0, 0);
+    try { const f = img(FACE); if (f && f.width) { g.save(); g.translate(246, 112); g.rotate(-0.08); g.drawImage(f, -92, -92, 184, 184); g.restore(); } } catch (e) {}
+    g.filter = 'none'; });
   return FL[kind];
 }
 // draw him in PLATE space (inside camera()), rotated by ang about PIVOT (his feet) and moved by (dx, dy); blur = motion-smear copies
