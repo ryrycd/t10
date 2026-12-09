@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/t10/gate.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0B111C">
+<meta name="robots" content="noindex,nofollow">
+<title>Johnsonville · Remote</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0B111C;color:#EEF2F7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.app{display:flex;flex-direction:column;height:100%;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8b96a8;gap:8px}
+.top a{color:#8b96a8}
+.pos{font-weight:800;color:#F2B544;letter-spacing:.06em}
+.st{font-weight:700}.st.ok{color:#5fd38b}.st.bad{color:#ff6b5b}
+.lines{flex:1;overflow:auto;margin:10px 0;padding:6px 14px;border-radius:16px;background:#141D2B;border:1px solid #243044}
+.l{padding:10px 0;border-bottom:1px solid #1f2a3b;font-size:18px;line-height:1.35;color:#6f7b8e;transition:color .2s}
+.l:last-child{border-bottom:0}
+.l b{display:inline-block;min-width:42px;font-size:13px;color:#4f5b6e;font-variant-numeric:tabular-nums}
+.l .w{font-size:12px;font-weight:900;letter-spacing:.08em;margin-right:6px;color:#4f5b6e}
+.l i{font-style:italic;color:#e0794f}
+.l.now{color:#EEF2F7}.l.now b,.l.now .w{color:#F2B544}
+.play{width:100%;height:20vh;min-height:110px;border:0;border-radius:18px;background:#F2B544;color:#14100a;font-size:38px;font-weight:900}
+.play.pausing{background:#243044;color:#EEF2F7}
+.mini{display:flex;gap:8px;margin-top:8px}
+.mini button{flex:1;padding:14px 8px;border-radius:12px;border:1px solid #243044;background:#141D2B;color:#c4ccd8;font-weight:700;font-size:15px}
+button:active{transform:scale(.98);filter:brightness(1.1)}
+</style></head><body><div class="app">
+<div class="top"><a href="/t10/">← All</a><span class="pos" id="pos">Johnsonville</span><span class="st" id="st">…</span></div>
+<div class="lines" id="lines"></div>
+<button class="play" id="play">▶ PLAY</button>
+<div class="mini"><button id="restart">↺ Start</button><button id="blk">■ Black</button></div>
+</div>
+<script>
+const CODE='johnsonville', R='https://t10-remote.ryrycdryrycd.workers.dev/r/', DUR=31;
+const L=[[-1, "", "Tap PLAY as Ryan starts. Times are approximate: the video is 31 seconds, the lines about 29."], [0, "RYAN <i>(as Ralph)</i>", "“Palmer’s calling with an order worth a quarter of Johnsonville’s volume. But… no spare capacity. Say yes, risk breaking the system, say no, miss the opportunity.”"], [10, "JEDA", "“Say yes! But Ralph shouldn’t decide. Let the people who’ll have to make it work own the answer. They’ve scaled before. They can do it again.”"], [18, "RYAN", "“But can Johnsonville survive without Ralph?”"], [20, "JILLES", "“It already has. He didn’t just delegate, he transferred ownership. After he left, Johnsonville became the number-one sausage brand.”"], [26, "RYAN", "“Ralph was the owner, but the members were the company.”"]];
+const $=id=>document.getElementById(id);
+$('lines').innerHTML=L.map((x,i)=>'<div class="l" id="l'+i+'"><b>'+(x[0]<0?'':'0:'+String(Math.floor(x[0])).padStart(2,'0'))+'</b>'+(x[1]?'<span class="w">'+x[1]+'</span>':'')+x[2]+'</div>').join('');
+let playing=false,t=0,seen=0,lastCur=-1;
+function draw(){let cur=0;L.forEach((x,i)=>{if(x[0]>=0&&t>=x[0]&&(playing||t>0))cur=i});
+  if(cur!==lastCur){L.forEach((_,i)=>$('l'+i).classList.toggle('now',i===cur));const e=$('l'+cur);if(e)e.scrollIntoView({block:'center',behavior:'smooth'});lastCur=cur}
+  $('play').textContent=playing?'❚❚ PAUSE':(t>=DUR-0.3?'▶ PLAY AGAIN':t>0?'▶ RESUME':'▶ PLAY');$('play').classList.toggle('pausing',playing);
+  $('pos').textContent='Johnsonville · '+(playing?'Playing ':t>0?'Paused ':'Ready ')+(t>0?'0:'+String(Math.floor(t)).padStart(2,'0'):'')}
+async function poll(){try{const v=await (await fetch(R+CODE+'-st',{cache:'no-store'})).json();
+  if(v.t&&Date.now()-v.t<5000){seen=Date.now();playing=v.cmd==='playing';t=(v.i||0)/10;draw()}
+  if(Date.now()-seen<5000){if(!$('st').dataset.busy){$('st').textContent='✓ Screen connected';$('st').className='st ok'}}
+  else if(!$('st').dataset.busy){$('st').textContent='Open the screen page on the laptop';$('st').className='st bad'}}catch(e){}
+  setTimeout(poll,400)}
+async function send(cmd){const st=$('st');st.dataset.busy=1;st.textContent='Sending…';st.className='st';if(navigator.vibrate)navigator.vibrate(12);
+  try{const r=await fetch(R+CODE,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:0,cmd})});if(!r.ok)throw 0;st.textContent='✓ Sent';st.className='st ok'}
+  catch(e){st.textContent='⚠ Not sent: tap again';st.className='st bad'}setTimeout(()=>{delete st.dataset.busy},900)}
+$('play').onclick=()=>{const c=playing?'pause':'play';playing=!playing;draw();send(c)};
+$('restart').onclick=()=>{playing=false;t=0;draw();send('restart')};
+$('blk').onclick=()=>send('black');
+draw();poll();
+</script></body></html>

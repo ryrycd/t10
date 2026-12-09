@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="/t10/gate.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team 10 · Johnsonville</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F4EFE7;--ink:#15171C;--mute:#6E6A63;--line:#D9D1C4;--hot:#E04E2B;--cool:#11866F;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:36px 24px 80px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:46px;font-weight:900;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.05}
+h1 em{font-style:normal;color:var(--cool)}
+.sub{color:var(--mute);font-size:17px;margin:0 0 22px;line-height:1.5}
+.sub b{color:var(--ink)}
+.player{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(40,30,10,.12)}
+video{display:block;width:100%;height:auto;background:var(--bg)}
+.player:fullscreen video{height:100vh;object-fit:contain}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
+button,.btn{font:700 16px/1 inherit;font-family:inherit;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none}
+button.alt,.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+h2{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:40px 0 10px}
+.angle{background:var(--card);border-radius:16px;padding:18px 22px;line-height:1.55;font-size:17px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:17px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #EEE8DE;vertical-align:top;line-height:1.45}
+th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:#FBF8F3}
+td.t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--cool);white-space:nowrap;width:70px}
+td.s{color:var(--mute);width:30%}
+td.say{font-weight:600}
+td.say i{font-style:normal;font-weight:500;color:var(--mute)}
+td.say .prop{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hot)}
+ul{line-height:1.6;font-size:17px;padding-left:22px}
+li{margin-bottom:8px}
+.foot{color:var(--mute);font-size:14px;margin-top:36px}
+@media (max-width:700px){h1{font-size:32px}td.s{display:none}table{font-size:15px}}
+</style></head><body><main>
+<p class="sub" style="margin:0 0 18px"><a href="../">← All Team 10 pitches</a></p>
+<div class="kick">Team 10 · EPS 1210 · Johnsonville case · Sept 23</div>
+<h1>The <em>Bottleneck.</em></h1>
+<p class="sub"><b>Phone remote + script:</b> <a href="remote/">ryrycd.github.io/t10/johnsonville/remote</a>. 31-second video. Press <b>Play</b> (or Space) as Ryan starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
+<div class="player" id="pl">
+  <video id="v" src="johnsonville.mp4" poster="poster.jpg" preload="auto" playsinline controls></video>
+</div>
+<div class="btns">
+  <button id="go">▶ Play full screen</button>
+  <button class="alt" id="rs">↺ Restart</button>
+</div>
+<h2>Script</h2>
+<p class="sub">The script we performed on 9/23. The opening slide shows “1986”. Times are approximate.</p>
+<table><tr><th>Time</th><th>Say</th></tr><tr><td class="t">0:00</td><td class="say"><b>RYAN <i>(as Ralph)</i></b> “Palmer’s calling with an order worth a quarter of Johnsonville’s volume. But… no spare capacity. Say yes, risk breaking the system, say no, miss the opportunity.”</td></tr><tr><td class="t">0:10</td><td class="say"><b>JEDA</b> “Say yes! But Ralph shouldn’t decide. Let the people who’ll have to make it work own the answer. They’ve scaled before. They can do it again.”</td></tr><tr><td class="t">0:18</td><td class="say"><b>RYAN</b> “But can Johnsonville survive without Ralph?”</td></tr><tr><td class="t">0:20</td><td class="say"><b>JILLES</b> “It already has. He didn’t just delegate, he transferred ownership. After he left, Johnsonville became the number-one sausage brand.”</td></tr><tr><td class="t">0:26</td><td class="say"><b>RYAN</b> “Ralph was the owner, but the members were the company.”</td></tr></table>
+<p class="foot">Team 10 · Babson EPS 1210 · Professor Len Green</p>
+</main>
+<script>
+const v = document.getElementById('v'), pl = document.getElementById('pl');
+function full(){ const r = pl.requestFullscreen || pl.webkitRequestFullscreen; if (r && !document.fullscreenElement) r.call(pl); }
+function restart(){ v.pause(); v.currentTime = 0; }
+document.getElementById('go').onclick = () => { full(); v.currentTime = 0; v.play(); };
+document.getElementById('rs').onclick = restart;
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'arrowright' || k === 'pagedown') { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === 'f') full();
+  else if (k === 'r') restart();
+});
+</script>
+<script>
+// phone remote: ryrycd.github.io/t10/johnsonville/remote (shared t10 relay)
+(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE='johnsonville',v=document.getElementById('v');
+ let last=-1,blk=document.createElement('div');blk.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483000;display:none';document.body.appendChild(blk);
+ async function poll(){try{const x=await (await fetch(R+CODE,{cache:'no-store'})).json();
+   if(last<0)last=x.seq;else if(x.seq!==last){last=x.seq;
+     if(x.cmd==='play'){blk.style.display='none';if(v.ended)v.currentTime=0;v.play()}
+     else if(x.cmd==='pause')v.pause();
+     else if(x.cmd==='restart'){v.pause();v.currentTime=0}
+     else if(x.cmd==='black')blk.style.display=blk.style.display==='none'?'block':'none';
+     else if(x.cmd==='full'){const p=document.getElementById('pl')||v;const r=p.requestFullscreen||p.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(p).catch(()=>{})}}}catch(e){}
+   setTimeout(poll,300)}
+ let lastSt='';async function st(){const s=JSON.stringify({i:Math.round(v.currentTime*10),cmd:v.paused?'paused':'playing'});
+   try{await fetch(R+CODE+'-st',{method:'POST',headers:{'content-type':'application/json'},body:s})}catch(e){}setTimeout(st,v.paused?1500:700)}
+ setTimeout(poll,400);st();})();
+</script>
+</body></html>

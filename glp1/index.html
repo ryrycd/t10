@@ -35,7 +35,7 @@ li{margin-bottom:8px}
 <p class="sub" style="margin:0 0 18px"><a href="../">← All Team 10 pitches</a></p>
 <div class="kick">Team 10 · EPS 1210 · Case redo · Dec 9</div>
 <h1>GLP-1s turn down <em>cravings.</em></h1>
-<p class="sub">41-second silent video. Press <b>Play</b> (or Space) as the first speaker starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
+<p class="sub"><b>Phone remote + script:</b> <a href="remote/">ryrycd.github.io/t10/glp1/remote</a>. 41-second silent video. Press <b>Play</b> (or Space) as the first speaker starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
 
 <div class="player" id="pl">
   <video id="v" src="glp1-redo.mp4" poster="poster.jpg" preload="auto" playsinline controls></video>
@@ -99,4 +99,21 @@ addEventListener('keydown', e => {
   else if (k === 'f') full();
   else if (k === 'r') restart();
 });
-</script></body></html>
+</script>
+<script>
+// phone remote: ryrycd.github.io/t10/glp1/remote (shared t10 relay)
+(function(){const R='https://t10-remote.ryrycdryrycd.workers.dev/r/',CODE='glp1',v=document.getElementById('v');
+ let last=-1,blk=document.createElement('div');blk.style.cssText='position:fixed;inset:0;background:#000;z-index:2147483000;display:none';document.body.appendChild(blk);
+ async function poll(){try{const x=await (await fetch(R+CODE,{cache:'no-store'})).json();
+   if(last<0)last=x.seq;else if(x.seq!==last){last=x.seq;
+     if(x.cmd==='play'){blk.style.display='none';if(v.ended)v.currentTime=0;v.play()}
+     else if(x.cmd==='pause')v.pause();
+     else if(x.cmd==='restart'){v.pause();v.currentTime=0}
+     else if(x.cmd==='black')blk.style.display=blk.style.display==='none'?'block':'none';
+     else if(x.cmd==='full'){const p=document.getElementById('pl')||v;const r=p.requestFullscreen||p.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(p).catch(()=>{})}}}catch(e){}
+   setTimeout(poll,300)}
+ let lastSt='';async function st(){const s=JSON.stringify({i:Math.round(v.currentTime*10),cmd:v.paused?'paused':'playing'});
+   try{await fetch(R+CODE+'-st',{method:'POST',headers:{'content-type':'application/json'},body:s})}catch(e){}setTimeout(st,v.paused?1500:700)}
+ setTimeout(poll,400);st();})();
+</script>
+</body></html>
