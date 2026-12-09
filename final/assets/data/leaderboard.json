@@ -1,0 +1,262 @@
+[
+ {
+  "date": "2026-09-17",
+  "scores": {
+   "Team 1": 2935,
+   "Team 2": 3905,
+   "Team 3": 3485,
+   "Team 4": 2850,
+   "Team 5": 1940,
+   "Team 6": 3055,
+   "Team 7": 2975,
+   "Team 8": 3000,
+   "Team 9": 2735,
+   "Team 11": 2480,
+   "Team 12": 4245,
+   "Team 10": 2350
+  },
+  "team10_rank": 11,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-09-28",
+  "scores": {
+   "Team 1": 6085,
+   "Team 2": 7045,
+   "Team 3": 7805,
+   "Team 4": 6450,
+   "Team 5": 5190,
+   "Team 6": 6585,
+   "Team 7": 6935,
+   "Team 8": 6768,
+   "Team 9": 7355,
+   "Team 11": 6125,
+   "Team 12": 7460,
+   "Team 10": 6880
+  },
+  "team10_rank": 6,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-10-05",
+  "scores": {
+   "Team 1": 8805,
+   "Team 2": 8860,
+   "Team 3": 9745,
+   "Team 4": 8845,
+   "Team 5": 7645,
+   "Team 6": 8335,
+   "Team 7": 8975,
+   "Team 8": 8748,
+   "Team 9": 9950,
+   "Team 11": 8240,
+   "Team 12": 9160,
+   "Team 10": 8935
+  },
+  "team10_rank": 5,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-10-09",
+  "scores": {
+   "Team 1": 11065,
+   "Team 2": 10770,
+   "Team 3": 11995,
+   "Team 4": 10980,
+   "Team 5": 9670,
+   "Team 6": 10745,
+   "Team 7": 11045,
+   "Team 8": 11123,
+   "Team 9": 12125,
+   "Team 11": 10415,
+   "Team 12": 11185,
+   "Team 10": 12000
+  },
+  "team10_rank": 2,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-10-20",
+  "scores": {
+   "Team 1": 11565,
+   "Team 2": 11195,
+   "Team 3": 12945,
+   "Team 4": 11955,
+   "Team 5": 10260,
+   "Team 6": 11620,
+   "Team 7": 11645,
+   "Team 8": 11588,
+   "Team 9": 12875,
+   "Team 11": 11005,
+   "Team 12": 12535,
+   "Team 10": 12675
+  },
+  "team10_rank": 3,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-10-23",
+  "scores": {
+   "Team 1": 12915,
+   "Team 2": 12235,
+   "Team 3": 13845,
+   "Team 4": 12935,
+   "Team 5": 11790,
+   "Team 6": 12720,
+   "Team 7": 12495,
+   "Team 8": 12528,
+   "Team 9": 13975,
+   "Team 11": 11855,
+   "Team 12": 13985,
+   "Team 10": 15075
+  },
+  "team10_rank": 1,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-10-27",
+  "scores": {
+   "Team 1": 13315,
+   "Team 2": 12485,
+   "Team 3": 14115,
+   "Team 4": 13185,
+   "Team 5": 12040,
+   "Team 6": 12970,
+   "Team 7": 12780,
+   "Team 8": 12813,
+   "Team 9": 14260,
+   "Team 11": 12255,
+   "Team 12": 14270,
+   "Team 10": 15475
+  },
+  "team10_rank": 1,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-11-02",
+  "scores": {
+   "Team 1": 15005,
+   "Team 2": 14385,
+   "Team 3": 15935,
+   "Team 4": 14895,
+   "Team 5": 14280,
+   "Team 6": 14790,
+   "Team 7": 14405,
+   "Team 8": 14268,
+   "Team 9": 16310,
+   "Team 11": 14260,
+   "Team 12": 15740,
+   "Team 10": 17025
+  },
+  "team10_rank": 1,
+  "teams_listed": 12
+ },
+ {
+  "date": "2026-11-06",
+  "scores": {
+   "Team 2": 15160,
+   "Team 3": 17400,
+   "Team 4": 15755,
+   "Team 5": 15105,
+   "Team 6": 15740,
+   "Team 7": 15885,
+   "Team 8/1": 17030,
+   "Team 9": 17000,
+   "Team 11": 14920,
+   "Team 12": 16505,
+   "Team 10": 18640
+  },
+  "team10_rank": 1,
+  "teams_listed": 11
+ },
+ {
+  "date": "2026-11-17",
+  "scores": {
+   "Team 2": 16545,
+   "Team 3": 18400,
+   "Team 4": 17445,
+   "Team 5": 16530,
+   "Team 6": 17180,
+   "Team 7": 16945,
+   "Team 8/1": 18140,
+   "Team 9": 18410,
+   "Team 11": 16405,
+   "Team 12": 17380,
+   "Team 10": 20040
+  },
+  "team10_rank": 1,
+  "teams_listed": 11
+ },
+ {
+  "date": "2026-11-18",
+  "scores": {
+   "Team 2": 16545,
+   "Team 3": 18400,
+   "Team 4": 17645,
+   "Team 5": 16530,
+   "Team 6": 17180,
+   "Team 7": 17045,
+   "Team 8/1": 18140,
+   "Team 9": 18410,
+   "Team 11": 16405,
+   "Team 12": 17380,
+   "Team 10": 20040
+  },
+  "team10_rank": 1,
+  "teams_listed": 11
+ },
+ {
+  "date": "2026-11-23",
+  "scores": {
+   "Team 2": 17820,
+   "Team 3": 19850,
+   "Team 4": 19140,
+   "Team 5": 18425,
+   "Team 6": 19290,
+   "Team 7": 19220,
+   "Team 8/1": 19580,
+   "Team 9": 20230,
+   "Team 11": 18070,
+   "Team 12": 18790,
+   "Team 10": 22540
+  },
+  "team10_rank": 1,
+  "teams_listed": 11
+ },
+ {
+  "date": "2026-11-24",
+  "scores": {
+   "Team 2": 17820,
+   "Team 3": 19850,
+   "Team 4": 19140,
+   "Team 5": 18425,
+   "Team 6": 19400,
+   "Team 7": 19220,
+   "Team 8/1": 19580,
+   "Team 9": 20230,
+   "Team 11": 18070,
+   "Team 12": 18790,
+   "Team 10": 22540
+  },
+  "team10_rank": 1,
+  "teams_listed": 11
+ },
+ {
+  "date": "2026-11-25",
+  "scores": {
+   "Team 2": 18220,
+   "Team 3": 20190,
+   "Team 4": 19640,
+   "Team 5": 18425,
+   "Team 6": 19400,
+   "Team 7": 19220,
+   "Team 8/1": 19580,
+   "Team 9": 20630,
+   "Team 11": 18070,
+   "Team 12": 18790,
+   "Team 10": 22540
+  },
+  "team10_rank": 1,
+  "teams_listed": 11
+ }
+]
