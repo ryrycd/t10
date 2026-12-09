@@ -1,69 +1,331 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="/t10/gate.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Team 10 · Consulting Case</title>
-<meta name="robots" content="noindex">
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><script src="/t10/gate.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Team 10 · Real Value</title>
 <style>
-:root{--bg:#F4EFE7;--ink:#15171C;--mute:#6E6A63;--line:#D9D1C4;--hot:#E04E2B;--cool:#11866F;--card:#fff}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:36px 24px 80px}
-.kick{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-h1{font-size:46px;font-weight:900;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.05}
-h1 em{font-style:normal;color:var(--cool)}
-.sub{color:var(--mute);font-size:17px;margin:0 0 22px;line-height:1.5}
-.sub b{color:var(--ink)}
-.player{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(40,30,10,.12)}
-video{display:block;width:100%;height:auto;background:var(--bg)}
-.player:fullscreen video{height:100vh;object-fit:contain}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 40px}
-button,.btn{font:700 16px/1 inherit;font-family:inherit;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none}
-button.alt,.btn.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-h2{font-size:28px;font-weight:900;letter-spacing:-.02em;margin:40px 0 10px}
-.angle{background:var(--card);border-radius:16px;padding:18px 22px;line-height:1.55;font-size:17px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:17px}
-th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #EEE8DE;vertical-align:top;line-height:1.45}
-th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:#FBF8F3}
-td.t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--cool);white-space:nowrap;width:70px}
-td.s{color:var(--mute);width:30%}
-td.say{font-weight:600}
-td.say i{font-style:normal;font-weight:500;color:var(--mute)}
-td.say .prop{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hot)}
-ul{line-height:1.6;font-size:17px;padding-left:22px}
-li{margin-bottom:8px}
-.foot{color:var(--mute);font-size:14px;margin-top:36px}
-@media (max-width:700px){h1{font-size:32px}td.s{display:none}table{font-size:15px}}
-.load{color:var(--mute);font-size:15px;margin:10px 0 0}
-.player:fullscreen video{height:100vh;object-fit:contain;background:#000}
-</style></head><body><main>
-<p class="sub" style="margin:0 0 18px"><a href="../">← All Team 10 pitches</a></p>
-<div class="kick">Team 10 · EPS 1210 · Consulting case · Dec 9</div>
-<h1>One business became three. <em>Real value.</em></h1>
-<p class="sub">38-second video, <b>sound on</b> (the chorus at the end). Press <b>Play</b> (or Space) as Ryan starts. <b>F</b> = full screen, <b>R</b> = restart.</p>
-<div class="player" id="pl">
-  <video id="v" poster="poster.jpg" preload="auto" playsinline controls></video>
+:root{--ink:#07161a;--cream:#fff3dc;--gold:#f4b73f;--gold2:#ffd77a;--coral:#ff5d3a;--teal:#0e3b40}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{cursor:default}
+body.hidecursor{cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;
+  font-family:Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--cream)}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.serif{font-family:Fraunces,Georgia,serif}
+.kick{font-weight:800;letter-spacing:.32em;text-transform:uppercase;font-size:26px;color:var(--gold)}
+video{display:block}
+/* ---------- 1: one becomes three ---------- */
+#s1{background:radial-gradient(1200px 800px at 50% 55%,#12464c 0%,#0a2428 55%,#051114 100%)}
+#s1 .k{position:absolute;top:150px;width:100%;text-align:center}
+#s1 .num{position:absolute;left:0;right:0;top:170px;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:640px;line-height:1;color:var(--cream)}
+#s1 .one{opacity:0}
+#s1 .three{opacity:0;color:var(--gold);text-shadow:0 0 80px rgba(244,183,63,.35)}
+#s1 .slash{position:absolute;left:50%;top:520px;width:520px;height:34px;margin-left:-260px;background:var(--coral);border-radius:6px;transform:rotate(-24deg) scaleX(0);transform-origin:0 50%;box-shadow:0 8px 40px rgba(255,93,58,.5)}
+#s1 .names{position:absolute;left:0;right:0;top:905px;display:flex;justify-content:center;gap:70px}
+#s1 .names span{font-weight:800;font-size:40px;letter-spacing:.06em;opacity:0;transform:translateY(24px)}
+#s1 .names i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gold);margin-right:16px;vertical-align:middle;position:relative;top:-4px}
+#s1.on .one{animation:oneIn .5s cubic-bezier(.2,.8,.2,1) .05s forwards, oneOut .35s ease-in 1.25s forwards}
+#s1.on .slash{animation:slash .32s cubic-bezier(.7,0,.3,1) .8s forwards, slashOut .3s ease-in 1.3s forwards}
+#s1.on .three{animation:threeIn .7s cubic-bezier(.16,1.3,.3,1) 1.45s forwards}
+#s1.on .names span:nth-child(1){animation:up .6s cubic-bezier(.2,.8,.2,1) 1.95s forwards}
+#s1.on .names span:nth-child(2){animation:up .6s cubic-bezier(.2,.8,.2,1) 2.15s forwards}
+#s1.on .names span:nth-child(3){animation:up .6s cubic-bezier(.2,.8,.2,1) 2.35s forwards}
+#s1 .k{opacity:0}
+#s1.on .k{animation:fade .6s ease .1s forwards}
+@keyframes oneIn{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes oneOut{to{opacity:0;transform:scale(.82);filter:blur(14px)}}
+@keyframes slash{to{transform:rotate(-24deg) scaleX(1)}}
+@keyframes slashOut{to{opacity:0}}
+@keyframes threeIn{0%{opacity:0;transform:scale(1.7);filter:blur(18px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+/* ---------- 2: mines to school ---------- */
+#s2 video,#s5 video{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;background:#000}
+.tag{position:absolute;left:70px;bottom:60px;display:flex;align-items:center;gap:18px;opacity:0;font-weight:800;font-size:30px;letter-spacing:.2em;text-transform:uppercase;
+  text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.tag b{display:inline-block;width:46px;height:5px;background:var(--gold)}
+#s2.on .tag{animation:fade .8s ease .6s forwards}
+/* ---------- 3: Barefoot ---------- */
+#s3{background:#04161a}
+#s3 .bg{position:absolute;inset:-60px;background:url(media/tiki.jpg) center/cover;filter:blur(36px) saturate(1.3) brightness(.55)}
+#s3 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,16,20,.2) 0%,rgba(3,16,20,.55) 50%,rgba(3,16,20,.92) 100%)}
+#s3 .print{position:absolute;left:90px;top:150px;width:1030px;height:auto;background:#fffaf0;padding:18px 18px 70px;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:rotate(-2.5deg)}
+#s3 .print img{display:block;width:1030px;height:auto}
+#s3 .print figcaption{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:34px;color:#203a3e}
+#s3 .print{opacity:0}
+#s3.on .print{animation:printIn .9s cubic-bezier(.2,.8,.2,1) .05s forwards, drift 14s linear .9s forwards}
+@keyframes printIn{from{opacity:0;transform:translateY(80px) rotate(4deg) scale(.94)}to{opacity:1;transform:rotate(-2.5deg)}}
+@keyframes drift{from{transform:rotate(-2.5deg)}to{transform:rotate(-2.5deg) scale(1.04) translate(-10px,-6px)}}
+#s3 .k{position:absolute;right:110px;top:150px;text-align:right;opacity:0}
+#s3.on .k{animation:fade .6s ease .2s forwards}
+#s3 .stats{position:absolute;right:110px;top:220px;width:640px;text-align:right}
+#s3 .st{margin-top:26px;opacity:0;transform:translateX(40px)}
+#s3 .st .v{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:156px;line-height:1;color:var(--gold);letter-spacing:-.01em}
+#s3 .st .l{font-weight:700;font-size:36px;letter-spacing:.02em;color:var(--cream);margin-top:6px}
+#s3.on .st:nth-child(1){animation:slideIn .7s cubic-bezier(.2,.8,.2,1) .5s forwards}
+#s3.on .st:nth-child(2){animation:slideIn .7s cubic-bezier(.2,.8,.2,1) 2.6s forwards}
+#s3.on .st:nth-child(3){animation:slideIn .7s cubic-bezier(.2,.8,.2,1) 4.8s forwards}
+@keyframes slideIn{to{opacity:1;transform:none}}
+/* ---------- 4: Mayfair letters ---------- */
+#s4{background:radial-gradient(1400px 900px at 40% 50%,#1d3a2c 0%,#0f2219 55%,#07110c 100%)}
+#s4 .ph{position:absolute;background:#fffaf0;padding:14px;box-shadow:0 26px 70px rgba(0,0,0,.6);opacity:0}
+#s4 .ph img{display:block;width:100%;height:auto}
+#s4 .p1{left:80px;top:170px;width:980px;--r:-3deg}
+#s4 .p2{left:1110px;top:110px;width:440px;--r:4deg}
+#s4 .p3{left:1500px;top:330px;width:360px;--r:-5deg}
+#s4 .p4{left:1130px;top:560px;width:480px;--r:2deg}
+#s4.on .p1{animation:drop .8s cubic-bezier(.2,.8,.2,1) .05s forwards}
+#s4.on .p2{animation:drop .8s cubic-bezier(.2,.8,.2,1) .45s forwards}
+#s4.on .p3{animation:drop .8s cubic-bezier(.2,.8,.2,1) .8s forwards}
+#s4.on .p4{animation:drop .8s cubic-bezier(.2,.8,.2,1) 1.15s forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(calc(var(--r) * -3)) scale(1.08)}to{opacity:1;transform:rotate(var(--r))}}
+#s4 .k{position:absolute;left:90px;top:80px;opacity:0}
+#s4.on .k{animation:fade .6s ease .2s forwards}
+#s4 .big{position:absolute;left:96px;bottom:40px;display:flex;align-items:baseline;gap:26px;opacity:0;transform:translateY(30px)}
+#s4 .big .v{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:150px;line-height:1;color:var(--gold)}
+#s4 .big .l{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:64px;color:var(--cream)}
+#s4.on .big{animation:slideIn .7s cubic-bezier(.2,.8,.2,1) 1.9s forwards}
+/* ---------- 5: the chorus ---------- */
+#s5 .names{position:absolute;left:0;right:0;top:0;display:flex}
+#s5 .names div{width:640px;padding:34px 0 60px;text-align:center;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0));opacity:0}
+#s5 .names b{display:block;font-weight:800;font-size:34px;letter-spacing:.02em}
+#s5 .names span{display:block;font-weight:700;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-top:6px}
+#s5.on .names div{animation:fade .5s ease .05s forwards}
+#s5 .low{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78))}
+#s5 .cap{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-weight:900;font-size:150px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff;
+  text-shadow:0 6px 40px rgba(0,0,0,.6);opacity:0;transform:scale(.9)}
+#s5 .cap.pop{animation:capPop .28s cubic-bezier(.2,1.4,.3,1) forwards}
+#s5 .cap.gold{color:var(--gold);font-size:210px;text-shadow:0 0 70px rgba(244,183,63,.55),0 6px 40px rgba(0,0,0,.6)}
+@keyframes capPop{to{opacity:1;transform:none}}
+#s5 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#s5 .flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+#s5 .dim{position:absolute;inset:0;background:linear-gradient(rgba(4,12,14,.15) 0%,rgba(4,12,14,.35) 45%,rgba(4,12,14,.85) 100%);opacity:0;transition:opacity .8s ease}
+#s5.ended .dim{opacity:1}
+#s5 .endc{position:absolute;left:0;right:0;top:640px;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .8s ease .2s,transform .8s cubic-bezier(.2,.8,.2,1) .2s}
+#s5.ended .endc{opacity:1;transform:none}
+#s5.ended .cap{opacity:0 !important;transition:opacity .4s}
+#s5 .endc .t{font-weight:900;font-size:230px;line-height:1;letter-spacing:.02em;color:var(--gold);text-shadow:0 0 90px rgba(244,183,63,.5)}
+#s5 .endc .s{margin-top:34px;font-weight:800;font-size:34px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream)}
+#s5 .endc .s i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin:0 26px;vertical-align:middle;position:relative;top:-4px}
+#s5 .endc .t10{margin-top:26px;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:44px;color:var(--cream);opacity:.85}
+/* ---------- chrome ---------- */
+#black{position:fixed;inset:0;background:#000;display:none;z-index:5}
+#start{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6vh;z-index:6;cursor:pointer}
+#start div{font:600 18px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff3dc;background:rgba(10,40,45,.86);border:1px solid rgba(255,243,220,.25);padding:14px 22px;border-radius:12px;text-align:center}
+#start small{display:block;font-weight:400;opacity:.75;font-size:14px}
+#hud{position:fixed;left:12px;top:12px;z-index:7;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#fff;background:rgba(0,0,0,.75);padding:10px 12px;border-radius:8px;max-width:560px;display:none;white-space:pre-wrap}
+</style></head>
+<body>
+<div id="stage">
+  <section class="sc" id="s0"></section>
+
+  <section class="sc" id="s1">
+    <div class="k kick">Len: “Pick one business.”</div>
+    <div class="num one">1</div>
+    <div class="slash"></div>
+    <div class="num three">3</div>
+    <div class="names"><span><i></i>Tailored for Education</span><span><i></i>Barefoot Tiki Tours</span><span><i></i>Mayfair</span></div>
+  </section>
+
+  <section class="sc" id="s2">
+    <video id="v2" src="media/mines.mp4" poster="media/mines_start.jpg" preload="auto" playsinline muted></video>
+    <div class="tag"><b></b>Tailored for Education</div>
+  </section>
+
+  <section class="sc" id="s3">
+    <div class="bg"></div><div class="shade"></div>
+    <figure class="print" style="margin:0"><img src="media/tiki.jpg" alt=""><figcaption>Sarasota, Dec 5</figcaption></figure>
+    <div class="k kick">Barefoot Tiki Tours</div>
+    <div class="stats">
+      <div class="st"><div class="v" data-count="5000" data-fmt="$#+">$5,000+</div><div class="l">for Stephen’s business</div></div>
+      <div class="st"><div class="v">⅓</div><div class="l">of his holiday cruise sales</div></div>
+      <div class="st"><div class="v" data-count="52" data-fmt="#">52</div><div class="l">guests on his boat</div></div>
+    </div>
+  </section>
+
+  <section class="sc" id="s4">
+    <div class="k kick">Mayfair · AI family office</div>
+    <div class="ph p1"><img src="media/l1.jpg" alt=""></div>
+    <div class="ph p2"><img src="media/l4.jpg" alt=""></div>
+    <div class="ph p3"><img src="media/l5.jpg" alt=""></div>
+    <div class="ph p4"><img src="media/l3.jpg" alt=""></div>
+    <div class="big"><div class="v">25</div><div class="l">handwritten letters</div></div>
+  </section>
+
+  <section class="sc" id="s5">
+    <video id="v5" src="media/chorus.mp4" poster="media/chorus_start.jpg" preload="auto" playsinline></video>
+    <div class="names">
+      <div><b>Jessica Roy</b><span>Tailored for Education</span></div>
+      <div><b>Stephen Coulter</b><span>Barefoot Tiki Tours</span></div>
+      <div><b>David Hauser</b><span>Mayfair</span></div>
+    </div>
+    <div class="low"></div>
+    <div class="cap" id="cap"></div>
+    <div class="flash" id="flash"></div>
+    <div class="dim"></div>
+    <div class="endc">
+      <div class="t">REAL VALUE</div>
+      <div class="s">Tailored for Education<i></i>Barefoot Tiki Tours<i></i>Mayfair</div>
+    </div>
+  </section>
 </div>
-<p class="load" id="ld">Loading the video…</p>
-<div class="btns">
-  <button id="go">▶ Play full screen</button>
-  <button class="alt" id="rs">↺ Restart</button>
-  <a class="btn alt" href="consulting.mp4" download>Download video</a>
-</div>
-<h2>Script</h2>
-<p class="sub">Times are where each picture appears. Ryan speaks; the screen changes on its own, so keep to the pace.</p>
-<table><tr><th>Time</th><th>Say</th></tr><tr><td class="t">0:00</td><td class="say"><b>RYAN</b> “Len, we wanted to prove you wrong.”</td></tr><tr><td class="t">0:03</td><td class="say"><b>RYAN</b> “We helped a nonprofit that provides school uniforms in Africa. We fundraised and turned eight child laborers into eight students.”</td></tr><tr><td class="t">0:12</td><td class="say"><b>RYAN</b> “Barefoot Tiki Tours. We made Steve over $5,000, drove a third of his holiday sales, and gave him his best month when he thought it would be his worst.”</td></tr><tr><td class="t">0:23</td><td class="say"><b>RYAN</b> “And Mayfair, the AI family office. Our system found newly wealthy people, and we wrote them handwritten letters.”</td></tr><tr><td class="t">0:30</td><td class="say"><b>EVERYONE</b> <span class="prop">Silent</span> Jessica, Stephen and David say it together on screen: “Len, Team 10 provided REAL VALUE.” REAL VALUE holds to the end.</td></tr></table>
-<p class="foot">Team 10 · Babson EPS 1210 · Professor Len Green</p>
-</main>
+<div id="black"></div>
+<div id="start"><div>Click once to start (turns on the video sound and goes full screen)<small>→ / Space / clicker = next · ← = back · F full screen · B black · P status · R restart</small></div></div>
+<div id="hud"></div>
+<script src="fonts.js"></script>
+<script src="script.js"></script>
 <script>
-const v=document.getElementById('v'), pl=document.getElementById('pl'), ld=document.getElementById('ld');
-// Download the whole video first, then play it from memory: no buffering pauses mid-pitch.
-(async()=>{try{const r=await fetch('consulting.mp4');const n=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(n)ld.textContent='Loading the video… '+Math.round(got/n*100)+'%';}
-  v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));ld.textContent='✓ Video loaded. Ready to play.';}
- catch(e){v.src='consulting.mp4';ld.textContent='Streaming the video.';}})();
-function full(){const r=pl.requestFullscreen||pl.webkitRequestFullscreen;if(r&&!document.fullscreenElement)r.call(pl);}
-function restart(){v.pause();v.currentTime=0;}
-document.getElementById('go').onclick=()=>{full();v.currentTime=0;v.play();};
-document.getElementById('rs').onclick=restart;
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
-  if(k===' '||k==='arrowright'||k==='pagedown'){e.preventDefault();v.paused?v.play():v.pause();}
-  else if(k==='f')full();else if(k==='r')restart();});
-</script></body></html>
+(function () {
+'use strict';
+const qs = new URLSearchParams(location.search);
+const S = window.SCRIPT || [];
+const N = S.length;
+// fonts (embedded, works offline)
+try {
+  if (window.FONTDATA) {
+    const add = (fam, data, desc) => { const f = new FontFace(fam, 'url(data:font/ttf;base64,' + data + ')', desc || {}); f.load().then(ff => document.fonts.add(ff)).catch(() => {}); };
+    if (FONTDATA.archivo) add('Archivo', FONTDATA.archivo, { weight: '100 900' });
+    if (FONTDATA.fraunces) { add('Fraunces', FONTDATA.fraunces, { weight: '100 900' }); add('Fraunces', FONTDATA.fraunces, { weight: '100 900', style: 'italic' }); }
+  }
+} catch (e) {}
+
+// ---------- stage scaling ----------
+const stage = document.getElementById('stage');
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transformOrigin = '50% 50%'; stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }
+addEventListener('resize', fit); fit();
+
+const scenes = [...document.querySelectorAll('.sc')];
+const VIDS = { 2: document.getElementById('v2'), 5: document.getElementById('v5') };
+const VOL = { 2: 0, 5: 1.0 };
+let n = 0, started = false, hud = false, relayState = 'off', videoState = '-';
+
+function restart(el) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+
+// count-up numbers on the Barefoot beat
+function countUps(sc) {
+  sc.querySelectorAll('[data-count]').forEach((el, i) => {
+    const target = +el.dataset.count, fmt = el.dataset.fmt, delay = [500, 0, 4800][i === 0 ? 0 : 2] || 500;
+    const t0 = performance.now() + (i === 0 ? 500 : 4800), dur = 1100;
+    const fmtN = v => fmt.replace('#', Math.round(v).toLocaleString('en-US'));
+    el.textContent = fmtN(0);
+    const tick = now => { if (!sc.classList.contains('on')) return; const p = Math.min(1, Math.max(0, (now - t0) / dur)); const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtN(target * e); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+
+// chorus captions, synced to the video clock (word onsets measured from the audio)
+const CAPS = [[0.45, 'Len,', ''], [1.10, 'Team 10', ''], [1.64, 'provided', ''], [2.08, 'REAL VALUE', 'gold']];
+const cap = document.getElementById('cap'), flash = document.getElementById('flash');
+let capIdx = -1, capRAF = 0;
+function capLoop() {
+  const v = VIDS[5];
+  if (n !== 5) return;
+  const t = v.currentTime;
+  let k = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0]) k = i;
+  if (k !== capIdx) {
+    capIdx = k;
+    if (k < 0) { cap.className = 'cap'; cap.textContent = ''; }
+    else { cap.textContent = CAPS[k][1]; cap.className = 'cap ' + CAPS[k][2]; void cap.offsetWidth; cap.classList.add('pop');
+      if (CAPS[k][2] === 'gold') { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); } }
+  }
+  capRAF = requestAnimationFrame(capLoop);
+}
+
+function playVid(k) {
+  const v = VIDS[k]; if (!v) return;
+  v.currentTime = 0; v.volume = VOL[k]; v.muted = (k === 2);
+  const p = v.play();
+  videoState = 'playing beat ' + k;
+  if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); videoState = 'muted (click the screen once for sound)'; soundPrompt(); drawHud(); });
+}
+function stopVid(k) { const v = VIDS[k]; if (!v) return; v.pause(); }
+
+function goTo(k, fwd) {
+  k = Math.max(0, Math.min(N - 1, k));
+  if (k === n && !fwd) return;
+  const prev = n; n = k;
+  scenes.forEach((s, i) => { if (i !== n) { s.classList.remove('on'); s.classList.remove('ended'); } });
+  Object.keys(VIDS).forEach(i => { if (+i !== n) stopVid(+i); });
+  const sc = scenes[n];
+  restart(sc); sc.classList.remove('ended');
+  if (n === 3) countUps(sc);
+  if (VIDS[n]) playVid(n); else videoState = '-';
+  if (n === 5) { capIdx = -1; cancelAnimationFrame(capRAF); cap.className = 'cap'; cap.textContent = ''; capRAF = requestAnimationFrame(capLoop); }
+  sendAt(); drawHud();
+}
+VIDS[5].addEventListener('ended', () => { if (n === 5) { scenes[5].classList.add('ended'); videoState = 'chorus ended: REAL VALUE holds'; drawHud(); sendVideo('ended'); } });
+VIDS[2].addEventListener('ended', () => { videoState = 'mines video ended (holds last frame)'; drawHud(); sendVideo('ended'); });
+Object.values(VIDS).forEach(v => v.addEventListener('error', () => { videoState = 'VIDEO ERROR: showing poster'; drawHud(); }));
+
+const next = () => goTo(n + 1, true), back = () => goTo(n - 1, false);
+function hideStart() { document.getElementById('start').style.display = 'none'; }
+function soundPrompt() { const s = document.getElementById('start'); s.firstElementChild.textContent = 'Click once for the video sound'; s.style.display = 'flex'; }
+
+// ---------- relay (phone remote) via ntfy.sh ----------
+const room = qs.get('room') || window.ROOM;
+let sendTimer = 0;
+function send(m) { if (qs.has('norelay') || location.protocol === 'file:' && qs.has('offline')) return; fetch('https://ntfy.sh/' + room + '?cache=no', { method: 'POST', body: JSON.stringify(m) }).catch(() => {}); }
+function sendAt() { clearTimeout(sendTimer); sendTimer = setTimeout(() => send({ from: 'deck', t: 'at', n: n, total: N, ts: Date.now() }), 150); }
+function sendVideo(s) { send({ from: 'deck', t: 'video', n: n, s: s, ts: Date.now() }); }
+function relay() {
+  if (qs.has('norelay') || !window.EventSource) return;
+  let es;
+  try { es = new EventSource('https://ntfy.sh/' + room + '/sse'); } catch (e) { relayState = 'unavailable'; return; }
+  relayState = 'connecting';
+  es.onopen = () => { relayState = 'connected'; drawHud(); };
+  es.onerror = () => { relayState = 'reconnecting (keyboard still works)'; drawHud(); };
+  es.onmessage = e => {
+    let m; try { const d = JSON.parse(e.data); if (d.event && d.event !== 'message') return; m = JSON.parse(d.message); } catch (_) { return; }
+    if (!m || m.from !== 'remote') return;
+    if (m.t === 'go' && Number.isFinite(m.n)) { hideStart(); goTo(m.n, true); }
+    else if (m.t === 'hello') sendAt();
+  };
+}
+
+function drawHud() {
+  const h = document.getElementById('hud'); h.style.display = hud ? 'block' : 'none'; if (!hud) return;
+  const b = S[n] || {}, nx = S[n + 1];
+  h.textContent = 'Beat ' + n + ' / ' + (N - 1) + ' · ' + (b.who || '') + '\nOn screen: ' + (b.shows || '') + '\nNext: ' + (nx ? nx.who + ' — “' + nx.cue + '”' : '(end)') + '\nRemote: ' + relayState + ' · room ' + room + '\nVideo: ' + videoState;
+}
+
+// ---------- input ----------
+let lastKey = 0;
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); const now = performance.now(); if (now - lastKey < 250) return; lastKey = now; startOnce(); hideStart(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); back(); }
+  else if (k === 'Home' || k === 'r' || k === 'R') goTo(0, true);
+  else if (k === 'f' || k === 'F') toggleFull();
+  else if (k === 'b' || k === 'B' || k === '.') { const bl = document.getElementById('black'); bl.style.display = bl.style.display === 'block' ? 'none' : 'block'; }
+  else if (k === 'p' || k === 'P') { hud = !hud; drawHud(); }
+  else if (k === 'm' || k === 'M') Object.values(VIDS).forEach(v => v.muted = !v.muted);
+  else if (k === 'g' || k === 'G') { const v = prompt('Go to beat (0–' + (N - 1) + ')', n); if (v !== null && v !== '') goTo(+v, true); }
+  else if (/^[0-9]$/.test(k)) goTo(+k, true);
+});
+function toggleFull() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
+function startOnce() {
+  if (started) return; started = true;
+  // unlock sound for later: a muted play/pause inside the user gesture
+  Object.values(VIDS).forEach(v => { v.muted = true; const p = v.play(); if (p && p.then) p.then(() => { if (VIDS[n] !== v) { v.pause(); v.currentTime = 0; } v.muted = false; }).catch(() => { v.muted = false; }); });
+}
+document.getElementById('start').addEventListener('click', () => {
+  startOnce(); hideStart();
+  const v = VIDS[n]; if (v) { v.muted = false; if (v.paused && !v.ended) v.play().catch(() => {}); videoState = 'playing'; drawHud(); }
+  if (!document.fullscreenElement) toggleFull();
+});
+stage.addEventListener('click', () => { if (!started) { startOnce(); hideStart(); return; } const now = performance.now(); if (now - lastKey < 350) return; lastKey = now; next(); });
+let idle = 0; addEventListener('mousemove', () => { document.body.classList.remove('hidecursor'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('hidecursor'), 1800); });
+
+// test hook: ?beat=3&t=2 jumps straight to a beat (for screenshots)
+const jb = qs.get('beat');
+if (jb !== null) { hideStart(); started = true; goTo(+jb, true); }
+else { scenes[0].classList.add('on'); }
+relay(); sendAt();
+window.__show = { goTo, get n() { return n; } };
+})();
+</script>
+</body></html>
